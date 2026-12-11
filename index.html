@@ -1,1302 +1,430 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <title>Manish Bhattarai</title>
-    <description>Manish Bhattarai Personal Website</description>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="keywords" content="manish, bhattarai, lanl, los alamos natioanl laboratory, los alamos, computer vision, deep-learning, machine-learning, machine learning, deep learning, artificial intelligence, AI, tensor-factorizations , tensor factorizations , high performance computing, hpc , unm , firefighting , situational awareness , ">
-    <meta name="author" content="Manish Bhattarai">
-    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css">
-    <link href="https://fonts.googleapis.com/css?family=Montserrat" rel="stylesheet" type="text/css">
-    <link href="https://fonts.googleapis.com/css?family=Lato" rel="stylesheet" type="text/css">
-    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.3.1/jquery.min.js"></script>
-    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js"></script>
-
-    <!-- Global site tag (gtag.js) - Google Analytics -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=UA-151327506-1"></script>
-    <script>
-        window.dataLayer = window.dataLayer || [];
-
-        function gtag() {
-            dataLayer.push(arguments);
-        }
-        gtag('js', new Date());
-
-        gtag('config', 'UA-151327506-1');
-    </script>
-
-    <script>
-        /**
-         * Function that registers a click on an outbound link in Analytics.
-         * This function takes a valid URL string as an argument, and uses that URL string
-         * as the event label. Setting the transport method to 'beacon' lets the hit be sent
-         * using 'navigator.sendBeacon' in browser that support it.
-         */
-        var getOutboundLink = function(url) {
-            gtag('event', 'click', {
-                'event_category': 'outbound',
-                'event_label': url,
-                'transport_type': 'beacon',
-                'event_callback': function() {
-                    document.location = url;
-                }
-            });
-        }
-    </script>
-
-    <style>
-        .newflag {
-            background-color: #C0B283;
-            color: #ffffff;
-            padding: 2px 5px;
-            border-radius: 5px;
-            border: 2px solid #C0B283;
-            font: 600 16px Montserrat, sans-serif;
-            font-family: Montserrat, sans-serif;
-        }
-    </style>
-
-    <style>
-        body {
-            font: 400 15px Montserrat, sans-serif;
-            font-family: Montserrat, sans-serif;
-            line-height: 1.8;
-            color: #818181;
-        }
-        
-        img {
-            width: 100%;
-            height: auto;
-        }
-        
-        h2 {
-            font-size: 24px;
-            text-transform: uppercase;
-            font-weight: 600;
-            margin-bottom: 20px;
-            text-align: center;
-            font-family: Montserrat, sans-serif;
-            letter-spacing: 4px;
-        }
-        
-        h3 {
-            font-size: 22px;
-            font-weight: 400;
-            margin-bottom: 20px;
-            text-align: left;
-        }
-        
-        h4 {
-            font-size: 19px;
-            line-height: 1.375em;
-            font-weight: 400;
-            margin-bottom: 20px;
-            text-align: left;
-        }
-        
-        h5 {
-            font-size: 16px;
-            line-height: 1.375em;
-            font-weight: 400;
-            margin-bottom: 15px;
-        }
-        
-        h6 {
-            font-size: 15px;
-            line-height: 1.375em;
-            font-weight: 400;
-            margin-bottom: 14px;
-            text-align: right;
-        }
-        
-        .jumbotron {
-            background-image: url("images/robot.jpg");
-            background-size: 100% auto;
-            background-align: center;
-            padding: 100px 25px;
-            font-family: Montserrat, sans-serif;
-        }
-        
-        .container-fluid {
-            padding: 60px 50px;
-        }
-        
-        .section-navbar {
-            color: #C0B283;
-            background-color: #FFFFFF;
-        }
-        
-        .section-default {
-            color: #373737;
-            background-color: #F4F4F4;
-        }
-        
-        .section-about-me,
-        .section-about-me h4,
-        .section-about-me a {
-            color: #373737;
-            background-color: #F4F4F4;
-            text-align: justify;
-			font-size: 20px;
-            line-height: 1.8em;
-			
-        }
-        
-        .section-recent-news {
-            color: #373737;
-            background-color: #ede6de;
-        }
-        
-        .section-research {
-            color: #373737;
-            background-color: #F4F4F4;
-            text-align: justify;
-        }
-        
-        .section-research h3 {
-            text-align: center;
-        }
-        
-        .section-research h4 {
-            text-align: center;
-        }
-        
-        .section-publications,
-        .section-publications a {
-            color: #373737;
-            background-color: #ede6de;
-            text-align: justify;
-        }
-        .section-media,
-        .section-media a {
-            color: #373737;
-            background-color: #ede6df;
-            text-align: justify;
-        }
-        .section-mentor,
-        .section-mentor a {
-            color: #373737;
-            background-color: #ede6dg;
-            text-align: justify;
-        }        
-        .logo {
-            color: #f4511e;
-            font-size: 200px;
-        }
-        
-        .thumbnail {
-            padding: 0 0 15px 0;
-            border: none;
-            border-radius: 0;
-        }
-        
-        .thumbnail2 {
-            width: 60px;
-            height: auto;
-            margin-bottom: 10px;
-        }
-        
-        .carousel-control.right,
-        .carousel-control.left {
-            background-image: none;
-            color: #f4511e;
-        }
-        
-        .carousel-indicators li {
-            border-color: #f4511e;
-        }
-        
-        .carousel-indicators li.active {
-            background-color: #f4511e;
-        }
-        
-        .item h4 {
-            font-size: 19px;
-            line-height: 1.375em;
-            font-weight: 400;
-            font-style: italic;
-            margin: 70px 0;
-        }
-        
-        .item span {
-            font-style: normal;
-        }
-        
-        .panel {
-            border: 1px solid #f4511e;
-            border-radius: 0 !important;
-            transition: box-shadow 0.5s;
-        }
-        
-        .panel:hover {
-            box-shadow: 5px 0px 40px rgba(0, 0, 0, .2);
-        }
-        
-        .panel-footer .btn:hover {
-            border: 1px solid #f4511e;
-            background-color: #fff !important;
-            color: #f4511e;
-        }
-        
-        .panel-heading {
-            color: #fff !important;
-            background-color: #f4511e !important;
-            padding: 25px;
-            border-bottom: 1px solid transparent;
-            border-top-left-radius: 0px;
-            border-top-right-radius: 0px;
-            border-bottom-left-radius: 0px;
-            border-bottom-right-radius: 0px;
-        }
-        
-        .panel-footer {
-            background-color: white !important;
-        }
-        
-        .panel-footer h3 {
-            font-size: 32px;
-            font-weight: 600;
-            margin-bottom: 30px;
-        }
-        
-        .panel-footer h4 {
-            font-size: 14px;
-        }
-        
-        .panel-footer .btn {
-            margin: 15px 0;
-        }
-        
-        .navbar {
-            margin-bottom: 0;
-            z-index: 9999;
-            border: 0;
-            font-size: 12px !important;
-            line-height: 1.42857143 !important;
-            letter-spacing: 4px;
-            border-radius: 0;
-            font-family: Montserrat, sans-serif;
-        }
-        
-        .navbar li a,
-        .navbar .navbar-brand {
-            font-family: Montserrat, sans-serif;
-        }
-        
-        .navbar-nav li a:hover,
-        .navbar-nav li.active a {
-            background-color: #C0B283 !important;
-            color: #FFFFFF !important;
-            transition: 0.3s;
-        }
-        
-        .navbar-default .navbar-toggle {
-            border-color: transparent;
-            color: #fff !important;
-        }
-        
-        footer {
-            background-color: #ffffff;
-        }
-        
-        footer .glyphicon {
-            font-size: 20px;
-            margin-bottom: 20px;
-            color: #C0B283;
-        }
-		
-		.glyphicon {
-            font-size: 20px;
-            margin-bottom: 20px;
-            color: #373737;
-        }
-        
-        .slideanim {
-            visibility: hidden;
-        }
-        
-        .slide {
-            animation-name: slide;
-            -webkit-animation-name: slide;
-            animation-duration: 1s;
-            -webkit-animation-duration: 1s;
-            visibility: visible;
-        }
-        
-        @keyframes slide {
-            0% {
-                opacity: 0;
-                transform: translateY(70%);
-            }
-            100% {
-                opacity: 1;
-                transform: translateY(0%);
-            }
-        }
-        
-        @-webkit-keyframes slide {
-            0% {
-                opacity: 0;
-                -webkit-transform: translateY(70%);
-            }
-            100% {
-                opacity: 1;
-                -webkit-transform: translateY(0%);
-            }
-        }
-        
-        @media screen and (max-width: 768px) {
-            .col-sm-4 {
-                text-align: center;
-                margin: 25px 0;
-            }
-            .btn-lg {
-                width: 100%;
-                margin-bottom: 35px;
-            }
-        }
-        
-        @media screen and (max-width: 480px) {
-            .logo {
-                font-size: 150px;
-            }
-        }
-        
-        .external-link-icon {
-            float: left;
-            margin: 0pt 5pt;
-            width: 50pt;
-            height: 50pt;
-            opacity: 1;
-        }
-        
-        .external-link-icon img {
-            transition: 0.3s;
-            border-radius: 50%;
-        }
-        
-        .external-link-icon img:hover {
-            background-color: #C0B283;
-            transition: 0.3s;
-            border-radius: 50%;
-        }
-        
-        .external-link-container {
-            text-align: center;
-            width: 100%;
-            height: 60pt;
-        }
-        
-        .external-link-center-wrapper {
-            margin: 20px auto auto;
-            width: 300pt;
-            height: 60pt;
-        }
-        
-        .button {
-            background-color: #373737;
-            border: none;
-            color: white;
-            padding: 8px 32px;
-            text-align: center;
-            font-size: 18px;
-            margin: 4px 2px;
-            transition: 0.3s;
-            display: inline-block;
-            text-decoration: none;
-            cursor: pointer;
-            border-radius: 5px;
-        }
-        
-        .button:hover {
-            background-color: #C0B283;
-            color: #ffffff;
-        }
-    </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Manish Bhattarai — Scientist, Los Alamos National Laboratory</title>
+  <meta name="description" content="Manish Bhattarai is a Scientist in the Theoretical Division (T-1) at Los Alamos National Laboratory, leading the GenAI group's work on trustworthy, efficient generative AI, LLMs for scientific code, tensor methods and HPC.">
+  <meta name="google-site-verification" content="9dd82b8d5000e1cf">
+  <meta property="og:title" content="Manish Bhattarai — Los Alamos National Laboratory">
+  <meta property="og:description" content="Trustworthy & efficient generative AI, LLMs for science and code, tensor factorizations and HPC.">
+  <meta property="og:image" content="https://ceodspspectrum.github.io/images/profile.jpg">
+  <meta property="og:type" content="profile">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%231d4ed8'/><text x='50%' y='54%' text-anchor='middle' dominant-baseline='middle' font-family='Georgia' font-weight='700' font-size='30' fill='white'>MB</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/style.css">
+  <script async src="https://www.googletagmanager.com/gtag/js?id=UA-151327506-1"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'UA-151327506-1');
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Manish Bhattarai",
+    "jobTitle": "Scientist",
+    "worksFor": { "@type": "Organization", "name": "Los Alamos National Laboratory" },
+    "alumniOf": { "@type": "CollegeOrUniversity", "name": "University of New Mexico" },
+    "url": "https://ceodspspectrum.github.io",
+    "sameAs": [
+      "https://scholar.google.com/citations?user=ilrNKq0AAAAJ",
+      "https://github.com/ceodspspectrum",
+      "https://www.linkedin.com/in/manish-bhattarai",
+      "https://twitter.com/ceodspspectrum",
+      "https://orcid.org/0000-0002-1421-3643"
+    ]
+  }
+  </script>
 </head>
+<body>
 
-<body id="myPage" data-spy="scroll" data-target=".navbar" data-offset="60" class="section-default">
+<nav class="nav" aria-label="Main">
+  <div class="container">
+    <a class="brand" href="#top">Manish Bhattarai</a>
+    <button class="nav-toggle" aria-label="Open menu" aria-expanded="false">&#9776;</button>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#news">News</a></li>
+      <li><a href="#group">GenAI Group</a></li>
+      <li><a href="#research">Research</a></li>
+      <li><a href="#publications">Publications</a></li>
+      <li><a href="#software">Software</a></li>
+      <li><a href="#talks">Talks</a></li>
+      <li><a href="#honors">Honors</a></li>
+      <li><a href="data/manish_cv.pdf" target="_blank" rel="noopener">CV</a></li>
+    </ul>
+  </div>
+</nav>
 
-    <nav class="navbar navbar-default navbar-fixed-top section-navbar">
-        <div class="container">
-            <div class="navbar-header">
-                <button type="button" class="navbar-toggle" data-toggle="collapse" data-target="#myNavbar">
-                    <span class="icon-bar"></span>
-                    <span class="icon-bar"></span>
-                    <span class="icon-bar"></span>
-                </button>
-                <a class="navbar-brand" href="#myPage">Manish Bhattarai</a>
-            </div>
-            <div class="collapse navbar-collapse" id="myNavbar">
-                <ul class="nav navbar-nav navbar-right">
-                    <li><a href="#about">ABOUT</a></li>
-                    <li><a href="#recent">NEWS</a></li>
-                    <li><a href="#research">RESEARCH</a></li>
-		    <li><a href="#software">SOFTWARES</a></li>
-                    <li><a href="#publications">PUBLICATIONS</a></li>
-                    <li><a href="#media">MEDIA COVERAGES</a></li>
-                    <li><a href="#mentor">MENTORING</a></li>
-                    <li data-toggle="collapse" data-target=".navbar-collapse.in"><a href="data/manish_cv.pdf" onclick="getOutboundLink('data/manish_cv.pdf'); return false;" target="_blank">CV</a></li>
-                    </h1>
-            </div>
-        </div>
-    </nav>
-
-    <div class="jumbotron text-center">
-        <h1>Manish Bhattarai<br>
-  	<div class = "external-link-container">
-	  <div class="external-link-center-wrapper">
-	    <div class = "external-link-icon">
-	    	<a href="https://www.linkedin.com/in/ceodspspectrum/" onclick="getOutboundLink('https://www.linkedin.com/in/ceodspspectrum/'); return false;" target="_blank">
-            	<span><img border="0" alt="Manish Bhattarai Linkedin" src="images/LI-Logo.jpg"></img></span>
-            </a>
-	    </div>
-	    <div class = "external-link-icon">
-	    	<a href="https://scholar.google.com/citations?user=ilrNKq0AAAAJ&hl=en" onclick="getOutboundLink('https://scholar.google.com/citations?user=ilrNKq0AAAAJ&hl=en'); return false;" target="_blank">
-            	<span><img border="0" alt="Manish Bhattarai Google Scholar" src="images/GS-Logo.jpg"></img></span>
-            </a>
-	    </div>
-		<div class = "external-link-icon">
-	    	<a href="https://github.com/ceodspspectrum" onclick="getOutboundLink('https://github.com/ceodspspectrum'); return false;" target="_blank">
-				<span><img border="0" alt="Tyler Hayes GitHub" src="images/github-logo.jpg"></img></span>
-            </a>
-	    </div>
-		<div class = "external-link-icon">
-	    	<a href="https://twitter.com/ceodspspectrum" onclick="getOutboundLink('https://twitter.com/ceodspspectrum'); return false;" target="_blank">
-				<span><img border="0" alt="Manish Bhattarai Twitter" src="images/twitter-logo.png"></img></span>
-            </a>
-	    </div>
-	    <div class = "external-link-icon">
-	    	<a href="" rel="nofollow" onclick="this.href='mailto:' + 'ceodspspectrum' + '@' + 'lanl.gov'" target="_blank">
-            	<span><img border="0" alt="Manish Bhattarai Contact" src="images/mail-logo.png"></img></span>
-            </a>
-	    </div>
-	  </div>
-	</div>
-</div>
-
-  </form>
-
-<!-- Container (About Section) -->
-<div id="about" class="container-fluid section-about-me">
-  <div class="row">
-    <h2>About Me</h2>
-    <div class="col-sm-2 col-sm-offset-3">
-      <span><img src="images/bhattarai.jpg" alt="Manish Bhattarai" class="img-responsive" style="border-radius: 25px"></span>
-	</div>
-    <div class="col-sm-4">
-      <h4> I am a Research Scientist in the <a href="https://www.lanl.gov/org/ddste/aldsc/theoretical/physics-chemistry-materials/index.php" onclick="getOutboundLink('https://www.lanl.gov/org/ddste/aldsc/theoretical/physics-chemistry-materials/index.php'); return false;">Theoretical division </a> at the <a href="https://www.lanl.gov/" onclick="getOutboundLink('https://www.lanl.gov/'); return false;">Los Alamos National Laboratory</a> in Los Alamos, NM. Previously, I worked as a postdoc research associate in the same division.
-         At LANL, I am part of the 2021 R&D100 award winning tensor factorizations group. I graduated with a Ph.D. and an M.S. from the Department of Electrical and Computer &amp; Engineering at <a href=" http://ece.unm.edu/">The University of New Mexico</a> in 2020 and 2017 respectively. At UNM, I worked under my advisor, <a href=" https://ece.unm.edu/faculty-staff/electrical-and-computer/manel-martinez-ramon.html">Dr. Manel Martinez-Ramon</a> on the application of deep learning for firefighting. My current research interests include: <i><b>machine learning</b></i>,<i><b> computer vision</b></i>, <i><b>deep learning</b></i>, <i><b>tensor factorizations</b></i> and <i><b>high performance computing</b></i>.
-<p> I am passionate about  various deep learning techniques for data inferences and reasoning. I have extensively worked on developing HPC empowered ML algorithms for mining big data. My current works are on distributed Matrix and Tensor factorization. I am also interested in accelerating deep learning frameworks with Tensor factorization. 
-</p>
-
-	  </h4>
+<!-- ============================ HERO ============================ -->
+<header class="hero" id="top">
+  <div class="container hero-grid">
+    <img class="avatar" src="images/profile.jpg" alt="Portrait of Manish Bhattarai" width="260" height="300">
+    <div>
+      <div class="eyebrow">AI Scientist · Los Alamos National Laboratory</div>
+      <h1>Manish Bhattarai</h1>
+      <p class="role"><strong>Scientist 3</strong>, Physics &amp; Chemistry of Materials (T-1), Theoretical Division · Lead, <a href="#group">GenAI Group</a></p>
+      <p class="affil">Los Alamos National Laboratory, Los Alamos, NM &nbsp;·&nbsp; Ph.D. ECE, University of New Mexico</p>
+      <div class="links">
+        <a class="btn primary" href="data/manish_cv.pdf" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zm-1 7V3.5L18.5 9zM8 13h8v2H8zm0 4h8v2H8z"/></svg>CV</a>
+        <a class="btn" href="mailto:ceodspspectrum@lanl.gov">
+          <svg viewBox="0 0 24 24"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 4-8 5-8-5V6l8 5 8-5z"/></svg>Email</a>
+        <a class="btn" href="https://scholar.google.com/citations?user=ilrNKq0AAAAJ" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24"><path d="M12 3 1 9l11 6 9-4.91V17h2V9zM5 13.18v4L12 21l7-3.82v-4L12 17z"/></svg>Google Scholar</a>
+        <a class="btn" href="https://arxiv.org/a/bhattarai_m_1" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24"><path d="M4 4h16v2H4zm0 4h10v2H4zm0 4h16v2H4zm0 4h10v2H4z"/></svg>arXiv</a>
+        <a class="btn" href="https://orcid.org/0000-0002-1421-3643" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24"><path d="M12 0a12 12 0 1 0 0 24 12 12 0 0 0 0-24zM7.4 17.6H5.9V7.4h1.5zm-.75-11.6a.95.95 0 1 1 0-1.9.95.95 0 0 1 0 1.9zm11.6 6.5c0 2.9-2.1 5.1-5.3 5.1H9.5V7.4h3.5c3.2 0 5.3 2.2 5.3 5.1zm-1.6 0c0-2-1.3-3.7-3.8-3.7H11v7.4h1.9c2.5 0 3.8-1.7 3.8-3.7z"/></svg>ORCID</a>
+        <a class="btn" href="https://github.com/ceodspspectrum" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.1c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.9 1.3 1.9 1.3 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.7 18.3 5 18.3 5c.7 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5z"/></svg>GitHub</a>
+        <a class="btn" href="https://www.linkedin.com/in/manish-bhattarai" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>LinkedIn</a>
+        <a class="btn" href="https://twitter.com/ceodspspectrum" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24"><path d="M18.2 2.25h3.3l-7.2 8.26 8.5 11.24h-6.66l-5.2-6.8-5.96 6.8H1.68l7.73-8.84L1.25 2.25h6.83l4.7 6.23zm-1.16 17.52h1.83L7.08 4.13H5.12z"/></svg>X</a>
+      </div>
+      <div class="stats">
+        <div class="stat"><b id="stat-cites">1,150+</b><span>Citations</span></div>
+        <div class="stat"><b id="stat-h">18</b><span>h-index</span></div>
+        <div class="stat"><b id="stat-pubs">60+</b><span>Papers</span></div>
+        <div class="stat"><b>$20M+</b><span>Projects contributed to</span></div>
+      </div>
     </div>
   </div>
-</div>
+</header>
 
-<!-- Container (News) -->
-<div id="recent" class="container-fluid section-recent-news">
-  <div class="row">
-    <div class="col-sm-8 col-sm-offset-2">
-      <h2>News</h2>
-	  
-		<!-- Recent News -->
-		<!-- <h4><strong>Sep 2020:</strong> <span class="newflag">NEW!</span> Our paper <a href="https://doi.org/10.1371/journal.pone.0238302" onclick="getOutboundLink('https://doi.org/10.1371/journal.pone.0238302'); return false;">"Are Open Set Classification Methods Effective on Large-Scale Datasets?"</a> was published in PLoS ONE!</h4>-->
-               <h4><strong>Aug 2022:</strong> Converted to Staff Scientist in the <a href="https://www.lanl.gov/org/ddste/aldsc/theoretical/physics-chemistry-materials/index.php" onclick="getOutboundLink('https://www.lanl.gov/org/ddste/aldsc/theoretical/physics-chemistry-materials/index.php'); return false;">Theoretical division </a> at the <a href="https://www.lanl.gov/" onclick="getOutboundLink('https://www.lanl.gov/'); return false;">Los Alamos National Laboratory</a> in Los Alamos,NM.  </h4>
-	       <h4><strong>Aug 2022:</strong> Our paper <a href="https://arxiv.org/abs/2208.08410" onclick="getOutboundLink('https://arxiv.org/abs/2208.08410'); return false;">"Distributed Out-of-Memory SVD on CPU/GPU Architectures"</a> is awarded Outstanding paper award at  <a href="https://ieee-hpec.org/" onclick="getOutboundLink('https://ieee-hpec.org/'); return false;"> IEEE HPEC 2022.</a> </h4>
- 
-	       <h4><strong>Nov 2021:</strong>Our <a href="https://www.lanl.gov/collaboration/smart-tensors/" onclick="getOutboundLink('https://www.lanl.gov/collaboration/smart-tensors/'); return false;">"SmartTensors project"</a> won the <a href="https://www.rdworldonline.com/2021-rd-100-award-winners/" onclick="getOutboundLink('https://www.rdworldonline.com/2021-rd-100-award-winners/'); return false;">"2021 R&D100 award"</a>. 
-	      	       <h4><strong>July 2021:</strong>My PhD Dissertation titled "Integrating Deep Learning and Augmented Reality to Enhance Situational Awareness in Firefighting Environments" is now available publicly at <a href="https://arxiv.org/abs/2107.11043" onclick="getOutboundLink('https://arxiv.org/abs/2107.11043'); return false;">arxiv </a>
-	       <h4><strong>March 2021:</strong> Presented an invited talk on  "AI-based Next-Generation Smart and Life Saving Technology Applied to the Firefighting Environment" at GE Healthcare. </a> </h4>
-    
-
-	       <h4><strong>Feb 2021:</strong> Our paper <a href="https://arxiv.org/abs/2011.06450" onclick="getOutboundLink('https://arxiv.org/abs/2011.06450'); return false;">"A deep Q-Learning based Path Planning and Navigation System for Firefighting Environments"</a> was awarded best industrial paper award at  <a href="http://www.icaart.org/" onclick="getOutboundLink('http://www.icaart.org/'); return false;"> ICAART 2021.</a> </h4>
-
-	       <h4><strong>Jan 2021:</strong>  Joined as a Postdoc Research associate in the <a href="https://www.lanl.gov/org/ddste/aldsc/theoretical/fluid-dynamics-solid-mechanics/index.php" onclick="getOutboundLink('https://www.lanl.gov/org/ddste/aldsc/theoretical/fluid-dynamics-solid-mechanics/index.php'); return false;">Theoretical division </a> at the <a href="https://www.lanl.gov/" onclick="getOutboundLink('https://www.lanl.gov/'); return false;">Los Alamos National Laboratory</a> in Los Alamos,NM.  </h4>
-		<h4><strong>Dec 2020:</strong> Obtained Phd. with distinction in Electrical Engineering from UNM.</h4>
-
-		<h4><strong>Dec 2020:</strong> Presented our paper <a href="https://arxiv.org/abs/2009.10679" onclick="getOutboundLink('https://arxiv.org/abs/2009.10679'); return false;">"An embedded deep learning system for augmented reality in firefighting applications"</a> at <a href="https://www.icmla-conference.org/icmla20/" onclick="getOutboundLink('https://www.icmla-conference.org/icmla20/'); return false;"> IEEE ICMLA.</a> </h4>
-        <h4><strong>Nov 2020:</strong> Our paper <a href="https://arxiv.org/abs/2011.06450" onclick="getOutboundLink('https://arxiv.org/abs/2011.06450'); return false;">"A deep Q-Learning based Path Planning and Navigation System for Firefighting Environments"</a> was accepted to the <a href="http://www.icaart.org/" onclick="getOutboundLink('http://www.icaart.org/'); return false;"> ICAART 2021.</a> </h4>
-
-		<h4><strong>Sep 2020:</strong> Our paper <a href="https://arxiv.org/abs/2009.10679" onclick="getOutboundLink('https://arxiv.org/abs/2009.10679'); return false;">"An embedded deep learning system for augmented reality in firefighting applications"</a> was accepted to the <a href="https://www.icmla-conference.org/icmla20/" onclick="getOutboundLink('https://www.icmla-conference.org/icmla20/'); return false;"> IEEE ICMLA.</a> </h4>
-        <h4><strong>Sep 2020:</strong> Our paper "Semantic Nonnegative Matrix Factorization with Automatic Model Determination for Topic Modeling" was accepted to the <a href="https://www.icmla-conference.org/icmla20/" onclick="getOutboundLink('https://www.icmla-conference.org/icmla20/'); return false;"> IEEE ICMLA.</a> </h4>
-
-        <h4><strong>Sep 2020:</strong> Presented our paper <a href="https://ieeexplore.ieee.org/abstract/document/9286234" onclick="getOutboundLink('https://ieeexplore.ieee.org/abstract/document/9286234'); return false;">"Distributed Non-Negative Tensor Train Decomposition"</a> at <a href="http://www.ieee-hpec.org/" onclick="getOutboundLink('http://www.ieee-hpec.org/'); return false;"> IEEE HPEC.</a> </h4>
-
-        <h4><strong>Aug 2020:</strong>Our paper <a href="https://ieeexplore.ieee.org/abstract/document/9286234" onclick="getOutboundLink('https://ieeexplore.ieee.org/abstract/document/9286234'); return false;">"Distributed Non-Negative Tensor Train Decomposition"</a> was accepted at <a href="http://www.ieee-hpec.org/" onclick="getOutboundLink('http://www.ieee-hpec.org/'); return false;"> IEEE HPEC.</a> </h4>
-
-     <h4><strong>Jun 2020:</strong> Presented our paper <a href="https://ieeexplore.ieee.org/document/9150858" onclick="getOutboundLink('https://ieeexplore.ieee.org/document/9150858'); return false;">"Diagram Image Retrieval using Sketch-Based Deep Learning and Transfer Learning"</a> at <a href="https://cvpr-dira.lipingyang.org/" onclick="getOutboundLink('https://cvpr-dira.lipingyang.org/'); return false;"> IEEE CVPR DIRA Workshop.</a> </h4>
-
-        <h4><strong>Apr 2020:</strong> Our paper <a href="https://ieeexplore.ieee.org/document/9150858" onclick="getOutboundLink('https://ieeexplore.ieee.org/document/9150858'); return false;">"Diagram Image Retrieval using Sketch-Based Deep Learning and Transfer Learning"</a> was accepted at <a href="https://cvpr-dira.lipingyang.org/" onclick="getOutboundLink('https://cvpr-dira.lipingyang.org/'); return false;"> IEEE CVPR DIRA Workshop.</a> </h4>
-
-        <h4><strong>Apr 2020:</strong> Our paper <a href="https://ieeexplore.ieee.org/document/9151092" onclick="getOutboundLink('https://ieeexplore.ieee.org/document/9151092'); return false;">"Diagram Image Retrieval using Sketch-Based Deep Learning and Transfer Learning"</a> was accepted at <a href="https://cvpr-dira.lipingyang.org/" onclick="getOutboundLink('https://cvpr-dira.lipingyang.org/'); return false;"> IEEE CVPR DIRA Workshop.</a> </h4>
-
-
-		
+<!-- ============================ ABOUT ============================ -->
+<section id="about">
+  <div class="container two-col">
+    <div class="reveal">
+      <div class="kicker">About</div>
+      <h2>Building trustworthy, efficient generative AI for science</h2>
+      <p class="lead" style="margin-top:16px">
+        I am a Scientist in the Theoretical Division at <a href="https://www.lanl.gov/" target="_blank" rel="noopener">Los Alamos National Laboratory</a>,
+        where I lead the <a href="#group">GenAI group</a>: a team of staff scientists, postdocs and graduate researchers working on
+        generative AI that scientists can rely on.
+      </p>
+      <p>
+        My research spans <strong>trustworthy AI</strong> (hallucination detection in LLMs and vision-language models, adversarial robustness and purification),
+        <strong>efficient foundation models</strong> (tensor-train low-rank adaptation, mixture-of-experts, privacy-preserving fine-tuning),
+        <strong>LLMs and agents for scientific code</strong> (retrieval-augmented and agentic code synthesis and Fortran→C++ translation), and
+        <strong>AI for genomics</strong> (DNA-breathing–aware transcription-factor binding models). This builds on my earlier work on
+        <strong>distributed tensor factorization at exascale</strong> as part of the R&amp;D 100 award-winning
+        <a href="https://www.lanl.gov/collaboration/smart-tensors/" target="_blank" rel="noopener">SmartTensors</a> team, where our libraries scaled to 25K GPUs on Summit.
+      </p>
+      <p>
+        I am PI of LDRD projects on trustworthy foundation models and TT-LoRA, co-PI on LDRD projects on ML defense and AI for medical countermeasures, and contribute to the NNSA Tri-lab federated generative-AI effort,
+        AI4NS FUSE, and the DOE <em>Genesis Mission</em>. I received my Ph.D. (with distinction) and M.S. in Electrical &amp; Computer Engineering from the
+        <a href="https://ece.unm.edu/" target="_blank" rel="noopener">University of New Mexico</a>, advised by
+        <a href="https://ece.unm.edu/faculty-staff/electrical-and-computer/manel-martinez-ramon.html" target="_blank" rel="noopener">Prof. Manel Martínez-Ramón</a>,
+        where I built deep-learning and augmented-reality systems for firefighter situational awareness.
+      </p>
+      <p class="badge award" style="font-size:.78rem;padding:6px 10px;text-transform:none;letter-spacing:0">
+        I'm always interested in strong graduate students and postdocs. Email me with your CV and interests.
+      </p>
     </div>
-	
-
+    <div class="card reveal">
+      <ul class="facts">
+        <li><span class="k">Position</span><span>Scientist 3, T-1, Theoretical Division, LANL (2025–)</span></li>
+        <li><span class="k">Previously</span><span>Scientist 2, T-1 (2022–25) · Postdoc, T-3 (2021–22) · GRA, T-1 (2019–21)</span></li>
+        <li><span class="k">Education</span><span>Ph.D. ECE, UNM 2020 (with distinction)<br>M.S. EE, UNM 2017</span></li>
+        <li><span class="k">Interests</span><span>Generative AI · LLMs · VLMs · Trustworthy &amp; adversarial ML · AI for code &amp; science · Tensor methods · HPC</span></li>
+        <li><span class="k">Service</span><span>PC member, NeurIPS &amp; IEEE ICMLA · Reviewer: Nature, NAR, Bioinformatics, IEEE Access, J. Supercomputing</span></li>
+        <li><span class="k">Contact</span><span><a href="mailto:ceodspspectrum@lanl.gov">ceodspspectrum@lanl.gov</a><br>T-1, MS B221, Los Alamos, NM 87545</span></li>
+      </ul>
     </div>
   </div>
-</div>
+</section>
 
-<!-- Container (Research Section) -->
-<div id="research" class="container-fluid section-research">
-	<div class="row">
-		<h2>Research</h2>
-	</div>
-
-	</div>
-   <div class="row">
-        <div class="col-sm-8 col-sm-offset-2">
-            <h3><strong>Arxiv Preprint</strong>: Distributed Out-of-Memory SVD on CPU/GPU Architectures </h3>
-                        <h4>Boureima, I., <strong>Bhattarai,M. </strong>, Eren, M., Solovyev, N., Djidjev, H. & Alexandrov, B.</h4>
-            <h3>
-                 <a href="https://arxiv.org/abs/2208.08410" onclick="getOutboundLink('https://arxiv.org/abs/2208.08410'); return false;" target="_blank"><button class="button">Arxiv Preprint</button></a>
-
-            
-            </h3>
-        </div>
+<!-- ============================ NEWS ============================ -->
+<section id="news" class="alt">
+  <div class="container">
+    <div class="section-head reveal">
+      <div><div class="kicker">Updates</div><h2>News</h2></div>
     </div>
-
-        
-
-        <div class="row">
-        <div class="col-sm-2 col-sm-offset-2">
-            <img src="images/SVD.png" alt="Arxiv" class="img-responsive"></img>
-        </div>
-        <div class="col-sm-6">
-            <h5 class="h5-small"><p> We propose an efficient, distributed, out-of-memory implementation of the truncated singular value decomposition (t-SVD) for heterogeneous (CPU+GPU) high performance computing (HPC) systems. Various implementations of SVD have been proposed, but most only estimate the singular values as an estimation of the singular vectors which can significantly increase the time and memory complexity of the algorithm. In this work, we propose an implementation of SVD based on the power method, which is a truncated singular values and singular vectors estimation method. Memory utilization bottlenecks seen in the power method are typically associated with the computation of the Gram matrix $\mat{A}^T\mat{A}$, which can be significant when $\mat{A}$ is large and dense, or when $\mat{A}$ is super-large and sparse. The proposed implementation is optimized for out-of-memory problems where the memory required to factorize a given matrix is greater than the available GPU memory. We reduce the memory complexity of $\mat{A}^T\mat{A}$ by using a batching strategy where the intermediate factors are computed block by block. We also suppress I/O latency associated with both host-to-device (H2D) and device-to-host (D2H) batch copies by overlapping each batch copy with compute using CUDA streams. Furthermore, we use optimized \textit{NCCL} based communicators to reduce the latency associated with collective communications (both intra-node and inter-node). In addition, sparse and dense matrix multiplications are significantly accelerated with GPU cores (or tensors cores when available), resulting in an implementation with good scaling. We demonstrate the scalability of our distributed out of core SVD algorithm to successfully decompose dense matrix of size 1TB and sparse matrix of size 128PB with 1e-6 sparsity.     </div>
-        </div>
-	
-
-    <div class="row">
-        <div class="col-sm-8 col-sm-offset-2">
-            <h3><strong>ASHG</strong>: Deep Learning Modeling of Transcription Factor Binding Specificity Using DNA Biophysical Properties</h3>
-                        <h4><strong>Bhattarai,M. </strong>, Vangara, R., Qian, S., Chiu, T., Rasmussen, K., Bishop, A., Duan, J., Rohs, R., He, X., Alexandrov, B.</h4>
-            <h3>
-                 <a href="https://github.com/ceodspspectrum/ceodspspectrum.github.io/blob/main/data/ASGHC.pdf" onclick="getOutboundLink('https://github.com/ceodspspectrum/ceodspspectrum.github.io/blob/main/data/ASGHC.pdf'); return false;" target="_blank"><button class="button">ASHG Poster</button></a>
-
-            
-            </h3>
-        </div>
+    <div class="card reveal">
+      <ul class="news">
+        <li><time>2026</time><div><span class="badge">Paper</span> <em>Rubric-Grounded RL: Structured Judge Rewards for Generalizable Reasoning</em> at the AI for Science Workshop @ ICML 2026.</div></li>
+        <li><time>Jun 2026</time><div><span class="badge">Press</span> LANL News features our CVPR 2026 work on <a href='https://www.lanl.gov/media/news/0603-vision-language-ai' target='_blank' rel='noopener'>exposing hallucinations in vision-language AI</a>.</div></li>
+        <li><time>2026</time><div><span class="badge">Paper</span> <strong>PAS: Prelim Attention Score for Detecting Object Hallucinations in LVLMs</strong> accepted to <strong>CVPR 2026</strong>.</div></li>
+        <li><time>2026</time><div><span class="badge">Talk</span> Seminars at the University of New Mexico (ECE) and Tennessee Tech University on unsupervised learning for scientific discovery.</div></li>
+        <li><time>2026</time><div><span class="badge">Grant</span> Joined the <strong>AI4NS FUSE</strong> project ($8M) and the DOE <strong>Genesis Mission</strong> (Data Pillar) as a LANL contributor.</div></li>
+        <li><time>Dec 2025</time><div><span class="badge">Paper</span> <em>Benchmarking LLMs with Integer Sequence Generation Tasks</em> at <strong>NeurIPS 2025</strong>.</div></li>
+        <li><time>Nov 2025</time><div><span class="badge">Paper</span> <strong>TT-LoRA MoE</strong> presented at <strong>SC'25</strong>; <em>LaFA</em> at the IEEE ICDM 2025 workshops.</div></li>
+        <li><time>2025</time><div><span class="badge award">Award</span> Promoted to <strong>Scientist 3</strong>; received a LANL Employee Achievement (SPOT) Award.</div></li>
+        <li><time>2025</time><div><span class="badge">Grant</span> Awarded LDRD Early Career Research project as PI: <em>Trustworthy Foundation Models: Robustness and Explainability</em>.</div></li>
+        <li><time>Jul 2025</time><div><span class="badge">Paper</span> <strong>Topological Signatures of Adversaries in Multimodal Alignments</strong> at <strong>ICML 2025</strong>. <a href='https://www.lanl.gov/media/news/0730-ai-systems' target='_blank' rel='noopener'>LANL News</a>.</div></li>
+        <li data-old class="hidden"><time>May 2025</time><div><span class="badge">Talk</span> Two talks at the KnowledgeNLP workshop @ <strong>NAACL 2025</strong> (HEAL; embedding alignment for code translation).</div></li>
+        <li data-old class="hidden"><time>Mar 2025</time><div><span class="badge">Paper</span> <strong>LoRID: Low-Rank Iterative Diffusion for Adversarial Purification</strong> at <strong>AAAI 2025</strong>. <a href='https://www.lanl.gov/media/news/0305-ai-adversarial-attacks' target='_blank' rel='noopener'>LANL News</a>.</div></li>
+        <li data-old class="hidden"><time>Early 2025</time><div><span class="badge">Paper</span> <em>Patchfinder</em> at <strong>IEEE WACV 2025</strong>; two DNA foundation-model papers at FM4BIO @ AAAI 2025; HEAL at ICLR 2025 workshops.</div></li>
+        <li data-old class="hidden"><time>Dec 2024</time><div><span class="badge award">Award</span> <strong>TT-LoRA</strong> wins the <strong>Best Paper Award (2nd place)</strong> at IEEE ICMLA 2024.</div></li>
+        <li data-old class="hidden"><time>Dec 2024</time><div><span class="badge">Talk</span> Keynote at the NELMS IoT Conference, University of Florida.</div></li>
+        <li data-old class="hidden"><time>Nov 2024</time><div><span class="badge">Paper</span> <strong>EPBD-BERT</strong> published in <strong>Nucleic Acids Research</strong>. <a href='https://www.lanl.gov/media/news/1107-ai-genomics' target='_blank' rel='noopener'>LANL News</a>.</div></li>
+        <li data-old class="hidden"><time>Sep 2024</time><div><span class="badge">Paper</span> RAG-based code translation and Binary Bleed at <strong>IEEE HPEC 2024</strong>; invited talk at the OpenACC Summit.</div></li>
+        <li data-old class="hidden"><time>2024</time><div><span class="badge">Paper</span> Distributed RESCAL in <strong>JPDC</strong> and out-of-memory NMF in <strong>J. Supercomputing</strong>; TopicTag at ACM DocEng 2024.</div></li>
+        <li data-old class="hidden"><time>2024</time><div><span class="badge">Grant</span> Started the NNSA <strong>Tri-lab federated GenAI</strong> and ASC <strong>LLMs for Code</strong> projects, plus the TT-LoRA LDRD as PI.</div></li>
+        <li data-old class="hidden"><time>2023</time><div><span class="badge">Paper</span> <em>Heat-assisted imaging enables day-like visibility at night</em> in <strong>Nature</strong>; Robust Adversarial Defense by Tensor Factorization at IEEE ICMLA 2023.</div></li>
+        <li data-old class="hidden"><time>2023</time><div><span class="badge award">Award</span> LANL Employee Achievement (SPOT) Award.</div></li>
+        <li data-old class="hidden"><time>Aug 2022</time><div><span class="badge award">Award</span> <strong>Outstanding Paper Award</strong> at IEEE HPEC 2022 for Distributed Out-of-Memory SVD.</div></li>
+        <li data-old class="hidden"><time>Aug 2022</time><div><span class="badge">News</span> Converted to Staff Scientist in the Theoretical Division, LANL.</div></li>
+        <li data-old class="hidden"><time>Nov 2021</time><div><span class="badge award">Award</span> SmartTensors wins the <a href='https://discover.lanl.gov/news/1109-rd100-awards' target='_blank' rel='noopener'>2021 R&amp;D 100 Award</a>.</div></li>
+        <li data-old class="hidden"><time>Feb 2021</time><div><span class="badge award">Award</span> <strong>Best Industrial Paper Award</strong> at ICAART 2021.</div></li>
+        <li data-old class="hidden"><time>Jan 2021</time><div><span class="badge">News</span> Joined LANL's Theoretical Division as a Postdoctoral Research Associate.</div></li>
+        <li data-old class="hidden"><time>Dec 2020</time><div><span class="badge">News</span> Ph.D. with distinction in ECE from the University of New Mexico.</div></li>
+      </ul>
+      <button class="linkbtn" id="more-news" data-expanded="0">Show older news ↓</button>
     </div>
+  </div>
+</section>
 
-
-        <div class="row">
-        <div class="col-sm-2 col-sm-offset-2">
-            <img src="images/ashg.png" alt="ASHG" class="img-responsive"></img>
-        </div>
-        <div class="col-sm-6">
-            <h5 class="h5-small"><p> Active transcription is initiated and assisted by transcription factors (TF) binding to DNA, a process influenced by various epigenomic mechanisms. Local biophysical properties of DNA, such as local thermodynamic stability, shape, and flexibility, are important for TF-DNA binding. The structural stability of DNA is primarily governed by hydrogen bonds. Because hydrogen bonds are much weaker than covalent bonds, DNA at physiological temperature experiences conformational motions resulting from inherent thermal fluctuations. Such thermal motions of double-stranded DNA spontaneously induce local opening and closing of the double helix, i.e., “DNA breathing dynamics” or “DNA bubbles” and their propensities are interrelated with DNA local flexibility. The effects of DNA breathing features, such as base-pair flipping propensity and typical bubble length and height on TF binding and gene expression have been shown by multiple studies. DNA shape (i.e., the local 3D structure of the double helix) is also important for TF binding. Many TFs not only recognize DNA sequence but also local DNA shape features, such as DNA binding and minor groove width. Many of the breathing and shape features can be influenced by nucleotides outside the TF motif, which has the potential to shed light on mechanisms of functional noncoding variants associated with disease risk, found in numerous genome-wide association studies. In this work, we integrate biophysical properties of DNA, derived in a high-throughput manner with DNA sequence into the modeling of TF binding specificity in a deep attention DNA machine learning model (DADm). We trained our DADm on TF binding specificity using protein binding microarray data for 203 mammalian TFs. We demonstrate that DADm, based only on DNA sequence, outperforms other state-of-the-art methods. Further, we encode in DADm DNA breathing dynamics and shape together with the sequence. Thus, DADm convolution layer captures the sequence along with DNA biophysical characteristics, the attention layer captures their significant importance and the recurrent layer captures long-term dependencies between the sequence and physicochemical characteristics to learn a new regulatory 'grammar' and improve DADm’s predictions. Our results show that DNA breathing and shape characteristics-augmented models compared favorably to sequence-based models, which we also verified with attention maps of the trained model.    </div>
-        </div>
-
-
-
-
-
-    <div class="row">
-        <div class="col-sm-8 col-sm-offset-2">
-            <h3><strong>Arxiv Preprint</strong>: Distributed non-negative RESCAL with Automatic Model Selection for Exascale Data</h3>
-                        <h4><strong>Bhattarai,M. </strong>, Kharat, N., Skau, E., Nebgen, B., Djidjev, H., Rajopadhye, S., Smith, J.P. & Alexandrov, B.</h4>
-            <h3>
-                 <a href="https://arxiv.org/abs/2202.09512" onclick="getOutboundLink('https://arxiv.org/abs/2202.09512'); return false;" target="_blank"><button class="button">Arxiv Preprint</button></a>
-
-            
-            </h3>
-        </div>
+<!-- ============================ GROUP ============================ -->
+<section id="group">
+  <div class="container">
+<!--GROUP:START-->
+    <div class="section-head reveal">
+      <div><div class="kicker">Team</div><h2>GenAI Group at LANL</h2>
+        <p>Scientists and graduate researchers building generative AI that scientists can trust.</p></div>
     </div>
-
-
-        <div class="row">
-        <div class="col-sm-2 col-sm-offset-2">
-            <img src="images/rescal.png" alt="Arxiv" class="img-responsive"></img>
-        </div>
-        <div class="col-sm-6">
-            <h5 class="h5-small"><p> With the boom in the development of computer hardware and software, social media, IoT platforms, and communications, there has been an exponential growth in the volume of data produced around the world. Among these data, relational datasets are growing in popularity as they provide unique insights regarding the evolution of communities and their interactions. Relational datasets are naturally non-negative, sparse, and extra-large. Relational data usually contain triples, (subject, relation, object), and are represented as graphs/multigraphs, called knowledge graphs, which need to be embedded into a low-dimensional dense vector space. Among various embedding models, RESCAL allows learning of relational data to extract the posterior distributions over the latent variables and to make predictions of missing relations. However, RESCAL is computationally demanding and requires a fast and distributed implementation to analyze extra-large real-world datasets. Here we introduce a distributed non-negative RESCAL algorithm for heterogeneous CPU/GPU architectures with automatic selection of the number of latent communities (model selection), called pyDRESCALk. We demonstrate the correctness of pyDRESCALk with real-world and large synthetic tensors, and the efficacy showing near-linear scaling that concurs with the theoretical complexities. Finally, pyDRESCALk determines the number of latent communities in an 11-terabyte dense and 9-exabyte sparse synthetic tensor    </div>
-        </div>
-
-    <div class="row">
-        <div class="col-sm-8 col-sm-offset-2">
-            <h3><strong>Arxiv Preprint</strong>: Distributed Out-of-Memory NMF of Dense and Sparse Data on CPU/GPU Architectures with Automatic Model Selection for Exascale Data </h3>
-                        <h4>Boureima, I., <strong>Bhattarai,M. </strong>, Eren, M., Skau, E., Romero, P., Eidenbenz, S. & Alexandrov, B.</h4>
-            <h3>
-                 <a href="https://arxiv.org/abs/2202.09518" onclick="getOutboundLink('https://arxiv.org/abs/2202.09518'); return false;" target="_blank"><button class="button">Arxiv Preprint</button></a>
-
-            
-            </h3>
-        </div>
+    <div class="group-banner reveal">
+      <img class="group-logo" src="images/genai-icon.svg" alt="LANL GenAI group icon" width="132" height="132">
+      <div>
+        <h3>Trustworthy, efficient generative AI for science</h3>
+        <p>The group develops methods that make LLMs, vision-language models and agents <strong>reliable</strong> (hallucination detection, adversarial defense, deterministic agent boundaries), <strong>efficient and private</strong> (tensor-train adapters, mixture-of-experts, DP fine-tuning, federated training), and <strong>useful for science</strong> (code synthesis and translation for HPC, reasoning with rubric-grounded RL, genomics foundation models).</p>
+      </div>
+      <ul>
+        <li>PI: Manish Bhattarai (T-1)</li>
+        <li>Funded by LDRD, ASC, NNSA Tri-lab, AI4NS &amp; DOE Genesis Mission</li>
+        <li>Graduate research assistantships and internships available</li>
+      </ul>
     </div>
-
-        
-
-        <div class="row">
-        <div class="col-sm-2 col-sm-offset-2">
-            <img src="images/nmfgpu.png" alt="Arxiv" class="img-responsive"></img>
-        </div>
-        <div class="col-sm-6">
-            <h5 class="h5-small"><p> The need for efficient and scalable big-data analytics methods is more essential than ever due to the exploding size and complexity of globally emerging datasets. Nonnegative Matrix Factorization (NMF) is a well-known explainable unsupervised learning method for dimensionality reduction, latent feature extraction, blind source separation, data mining, and machine learning. In this paper, we introduce a new distributed out-of-memory NMF method, named pyDNMF-GPU, designed for modern heterogeneous CPU/GPU architectures that is capable of factoring exascale-sized dense and sparse matrices. Our method reduces the latency associated with local data transfer between the GPU and host using CUDA streams, and reduces the latency associated with collective communications (both intra-node and inter-node) via NCCL primitives. In addition, sparse and dense matrix multiplications are significantly accelerated with GPU cores, resulting in good scalability. We set new benchmarks for the size of the data being analyzed: in experiments, we measure up to 76x improvement on a single GPU over running on a single 18 core CPU and we show good weak scaling on up to 4096 multi-GPU cluster nodes with approximately 25,000 GPUs, when decomposing a dense 340 Terabyte-size matrix and a 11 Exabyte-size sparse matrix of density 10e-6. Finally, we integrate our method with an automatic model selection method. With this integration, we introduce a new tool that is capable of analyzing, compressing, and discovering explainable latent structures in extremely large sparse and dense data.     </div>
-        </div>
-
-    <div class="row">
-        <div class="col-sm-8 col-sm-offset-2">
-            <h3><strong>Arxiv Preprint</strong>: FedSPLIT: One-Shot Federated Recommendation System Based on Non-negative Joint Matrix Factorization and Knowledge Distillation  </h3>
-                        <h4>Eren, M.E., Richards, L.E., <strong>Bhattarai, M.</strong>, Yus, R., Nicholas, C. and Alexandrov, B.S.</h4>
-            <h3>
-                 <a href="https://arxiv.org/abs/2205.02359" onclick="getOutboundLink('https://arxiv.org/abs/2205.02359'); return false;" target="_blank"><button class="button">Arxiv Preprint</button></a>
-
-            
-            </h3>
-        </div>
+    <h3 class="subhead">Collaborators</h3>
+    <div class="grid grid-4">
+      <div class="card person reveal"><div class="initials">MV</div><div><h4><a href="https://scholar.google.com/citations?user=6d9efwUAAAAJ" target="_blank" rel="noopener">Minh N. Vu</a></h4><div class="org">Los Alamos National Laboratory (CAI-3)</div><div class="topic">Hallucination detection, adversarial robustness, private PEFT</div></div></div>
+      <div class="card person reveal"><div class="initials">NR</div><div><h4><a href="https://scholar.google.com/citations?user=5yPjhhcAAAAJ" target="_blank" rel="noopener">Nishath Rajiv Ranasinghe</a></h4><div class="org">Los Alamos National Laboratory (EES-17)</div><div class="topic">LLM benchmarking, RL reasoning, multimodal science</div></div></div>
+      <div class="card person reveal"><div class="initials">CK</div><div><h4><a href="https://sites.cs.ucsb.edu/~chris/" target="_blank" rel="noopener">Christopher Kruegel</a></h4><div class="org">UC Santa Barbara, Computer Science</div><div class="topic">Security of AI systems and LLM-driven code</div></div></div>
+      <div class="card person reveal"><div class="initials">ML</div><div><h4><a href="https://ics.uci.edu/~levorato/" target="_blank" rel="noopener">Marco Levorato</a></h4><div class="org">UC Irvine, Computer Science</div><div class="topic">Edge AI and networked intelligent systems</div></div></div>
+      <div class="card person reveal"><div class="initials">DP</div><div><h4><a href="https://ece.uic.edu/profiles/pal-debjit/" target="_blank" rel="noopener">Debjit Pal</a></h4><div class="org">University of Illinois Chicago, ECE</div><div class="topic">AI for hardware design and verification</div></div></div>
     </div>
-
- 
-
-        <div class="row">
-        <div class="col-sm-2 col-sm-offset-2">
-            <img src="images/fedsplit.png" alt="Arxiv" class="img-responsive"></img>
-        </div>
-        <div class="col-sm-6">
-            <h5 class="h5-small"><p> Non-negative matrix factorization (NMF) with missing-value completion is a well-known effective Collaborative Filtering (CF) method used to provide personalized user recommendations. However, traditional CF relies on the privacy-invasive collection of users' explicit and implicit feedback to build a central recommender model. One-shot federated learning has recently emerged as a method to mitigate the privacy problem while addressing the traditional communication bottleneck of federated learning. In this paper, we present the first unsupervised one-shot federated CF implementation, named FedSPLIT, based on NMF joint factorization. In our solution, the clients first apply local CF in-parallel to build distinct client-specific recommenders. Then, the privacy-preserving local item patterns and biases from each client are shared with the processor to perform joint factorization in order to extract the global item patterns. Extracted patterns are then aggregated to each client to build the local models via knowledge distillation. In our experiments, we demonstrate the feasibility of our approach with standard recommendation datasets. FedSPLIT can obtain similar results than the state of the art (and even outperform it in certain situations) with a substantial decrease in the number of communications.     </div>
-        </div>
-
-    <div class="row">
-        <div class="col-sm-8 col-sm-offset-2">
-            <h3><strong>ICCABS 2021</strong>: Single Model Quality Estimation of Protein Structures via Non-negative Tensor Factorization  </h3>
-                        <h4>Kabir, K.L, <strong>Bhattarai, M.</strong>, Alexandrov B. S. & Shehu A</h4>
-            <h3>
-<a href="https://github.com/ceodspspectrum/ceodspspectrum.github.io/blob/main/data/ICCABS_2021_paper_1.pdf" onclick="getOutboundLink('https://github.com/ceodspspectrum/ceodspspectrum.github.io/blob/main/data/ICCABS_2021_paper_1.pdf'); return false;" target="_blank"><button class="button">Preprint</button></a>
-            
-            </h3>
-        </div>
+    <h3 class="subhead">Graduate research students</h3>
+    <div class="grid grid-4">
+      <div class="card person reveal"><div class="initials">GZ</div><div><h4><a href="https://scholar.google.com/citations?user=an1D-_0AAAAJ" target="_blank" rel="noopener">Geigh Zollicoffer</a></h4><div class="org">Georgia Tech · Ph.D. student</div><div class="topic">Adversarial purification (LoRID), VLM hallucination detection (MTRE), multimodal misalignment</div></div></div>
+      <div class="card person reveal"><div class="initials">RS</div><div><h4><a href="https://rdesilva-7mj.pages.dev" target="_blank" rel="noopener">Ravindu De Silva</a></h4><div class="org">UC Santa Barbara (SecLab) · Ph.D. student</div><div class="topic">Security of LLM-generated code and AI systems</div></div></div>
+      <div class="card person reveal"><div class="initials">IH</div><div><h4>Ian Andrew Harshbarger</h4><div class="org">UC Irvine · Ph.D. student</div><div class="topic">Generative AI</div></div></div>
+      <div class="card person reveal"><div class="initials">PK</div><div><h4><a href="https://kunwarpradip.github.io/website/" target="_blank" rel="noopener">Pradip Kunwar</a></h4><div class="org">Tennessee Tech University · Ph.D. student</div><div class="topic">TT-LoRA MoE (SC'25), privacy-preserving PEFT under DP-SGD</div></div></div>
     </div>
-
-                       
-        <div class="row">
-        <div class="col-sm-2 col-sm-offset-2">
-            <img src="images/iccabs.png" alt="Arxiv" class="img-responsive"></img>
-        </div>
-        <div class="col-sm-6">
-            <h5 class="h5-small"><p> Finding the inherent organization in the structure space of a protein molecule is central in many computational studies of proteins. Grouping or clustering tertiary structures of a protein has been leveraged to build representations of the structure-energy landscape, highlight stable and semi-stable structural states, support models of structural dynamics, and connect them to biological function. Over the years, our
-            laboratory has introduced methods to reveal structural states and build models of state-to-state protein dynamics. These methods have also been shown competitive for an orthogonal problem known as model selection, where model refers to a computed tertiary structure. Building on this work, in this paper we present a novel, tensor factorization-based method that doubles as a non-parametric clustering method. While the method has broad applicability, here we focus and demonstrate its e cacy on the estimation of model accuracy (EMA) problem. The method outperforms state-of-the-art methods, including single-model methods that leverage deep neural networks and domain-specific insight. </div>
-        </div>
-
-
-
-	<div class="row">
-		<div class="col-sm-8 col-sm-offset-2">
-			<h3><strong>IEEE Acess</strong>: Finding the Number of Latent Topics with Semantic Non-negative Matrix Factorization</h3>
-                        <h4>Raviteja Vangara , <strong>Manish Bhattarai</strong>, Erik Skau , Gopinath Chennupati , Hirsto Djidjev , Thomas Tierney , James Smith   , Valentin Stanev , Boian Alexandrov</h4>
-			<h3>
-				 <a href="https://ieeexplore.ieee.org/abstract/document/9356214" onclick="getOutboundLink('https://ieeexplore.ieee.org/abstract/document/9356214'); return false;" target="_blank"><button class="button">IEEE Explore</button></a>
-
-			
-			</h3>
-		</div>
-	</div>
-	
-	    <div class="row">
-		<div class="col-sm-2 col-sm-offset-2">
-			<img src="images/graphical_abstract.png" alt="IEEE Access" class="img-responsive"></img>
-		</div>
-		<div class="col-sm-6">
-			<h5 class="h5-small"><p>Topic modeling, or identifying the set of \textit{topics} that occur in a collection of articles, is one of the primary objectives of text mining. 
-			One of the big challenges in topic modeling is determining the correct number of topics: underestimating the number of topics results in a loss of information, i.e., omission of topics, underfitting, while overestimating leads to noisy and unexplainable topics and overfitting. In this paper, we consider a semantic-assisted non-negative matrix factorization (NMF) topics model, which we call SeNMFk, based on  Kullback-Leibler(KL) divergence and integrated with a method for determining the number of latent topics. SeNMFk involves (i) creating a random ensemble of pairs of matrices whose mean is equal to the initial words-by-documents matrix representing the text corpus and the Shifted Positive Pointwise Mutual Information (SPPMI) matrix, which encodes the context information, respectively, and (ii) jointly factorizing each of these pairs with different number of topics to acquire sets of latent topics that are stable to noise. We demonstrate the performance of our method by identifying the number of topics in several benchmark text corpora, when compared to other state-of-the-art techniques. We also show that the number of document classes in the input text corpus may differ from the number of the extracted latent topics, but these classes can be retrieved by clustering the column-vectors of one of the factor matrices. Additionally, we introduce a software called pyDNMFk to estimate the number of topics. We demonstrate that our unsupervised method, SeNMFk, not only determines the correct number of topics, but also extracts topics with a high coherence and accurately classifies the documents of the corpus.		</div>
-        </div>
-	
-	
-	
-	
-
-	<div class="row">
-		<div class="col-sm-8 col-sm-offset-2">
-			<h3><strong>EuroVis 2021</strong>: Selection of Optimal Salient Time Steps by Non-negative Tucker Tensor Decomposition</h3>
-                        <h4>Jesus Pulido , John Patchett , <strong>Manish Bhattarai</strong> , Boian Alexandrov , James Ahrens </h4>
-			<h3>
-				<a href="https://diglib.eg.org/bitstream/handle/10.2312/evs20211055/055-059.pdf" onclick="https://diglib.eg.org/bitstream/handle/10.2312/evs20211055/055-059.pdf'); return false;" target="_blank"><button class="button">diglib</button></a>
-				<a href="https://diglib.eg.org/handle/10.2312/evs20211055" onclick="getOutboundLink('https://diglib.eg.org/handle/10.2312/evs20211055'); return false;" target="_blank"><button class="button">Info</button></a>
-    
-				<a href="https://youtu.be/xkGz9EZLy-c" onclick="getOutboundLink('https://youtu.be/xkGz9EZLy-c'); return false;" target="_blank"><button class="button">Video</button></a>
-			
-			</h3>
-		</div>
-	</div>
-	
-	    <div class="row">
-		<div class="col-sm-2 col-sm-offset-2">
-			<img src="images/eurovis.png" alt="eurovis 2021" class="img-responsive"></img>
-		</div>
-		<div class="col-sm-6">
-			<h5 class="h5-small"><p>Choosing salient time steps from spatio-temporal data is useful for summarizing the sequence and developing visualizations for animations prior to committing time and resources to their production on an entire time series. Animations can be developed more quickly with visualization choices that work best for a small set of the important salient timesteps. Here we introduce a new unsupervised learning method for finding such salient timesteps. The volumetric data is represented by a 4-dimensional non-negative tensor, X(t; x; y; z).The presence of latent (not directly observable) structure in this tensor allows a unique representation and compression of the data. To extract the latent time-features we utilize non-negative Tucker tensor decomposition. We then map these time-features to their maximal values to identify the salient time steps. We demonstrate that this choice of time steps allows a good representation of the time series as a whole.		</div>
+    <h3 class="subhead">Alumni &amp; past mentees</h3>
+    <div class="grid grid-4">
+      <div class="card person alum reveal"><div class="initials">BB</div><div><h4><a href="https://bishnubhusal.com.np/" target="_blank" rel="noopener">Bishnu Bhusal</a></h4><div class="org">Ph.D., University of Missouri → Asst. Prof., Florida Tech</div><div class="topic">Differentially private optimization (DP-Muon)</div></div></div>
+      <div class="card person alum reveal"><div class="initials">NH</div><div><h4><a href="https://scholar.google.com/citations?user=r_IK5BMAAAAJ" target="_blank" rel="noopener">Nhat Hoang-Xuan</a></h4><div class="org">University of Florida · Ph.D. student</div><div class="topic">PAS: object-hallucination detection in LVLMs (CVPR'26)</div></div></div>
+      <div class="card person alum reveal"><div class="initials">AK</div><div><h4><a href="https://scholar.google.com/citations?user=6vjzN7EAAAAJ" target="_blank" rel="noopener">Anowarul Kabir</a></h4><div class="org">Ph.D., George Mason → Asst. Prof., Univ. of South Florida</div><div class="topic">DNA-breathing foundation models (NAR'24), pyDNA-EPBD</div></div></div>
+      <div class="card person alum reveal"><div class="initials">AA</div><div><h4><a href="https://scholar.google.com/citations?user=GRxX34IAAAAJ" target="_blank" rel="noopener">Afia Anjum</a></h4><div class="org">UT Arlington</div><div class="topic">TT-LoRA: tensor-train low-rank adaptation (ICMLA'24 best paper runner-up)</div></div></div>
+      <div class="card person alum reveal"><div class="initials">TI</div><div><h4><a href="https://scholar.google.com/citations?user=4cQqe5cAAAAJ" target="_blank" rel="noopener">Toki Tahmid Inan</a></h4><div class="org">George Mason University</div><div class="topic">High-throughput DNA-breathing features with JAX-EPBD (FM4BIO @ AAAI'25)</div></div></div>
+      <div class="card person alum reveal"><div class="initials">KB</div><div><h4><a href="https://scholar.google.com/citations?user=CYD3CboAAAAJ" target="_blank" rel="noopener">Kshitij Bhatta</a></h4><div class="org">University of Virginia</div><div class="topic">Decision transformers and RL for faster matrix diagonalization</div></div></div>
+      <div class="card person alum reveal"><div class="initials">ME</div><div><h4><a href="https://scholar.google.com/citations?user=tPv0QZ8AAAAJ" target="_blank" rel="noopener">Maksim E. Eren</a></h4><div class="org">UMBC · 2021–</div><div class="topic">Tensor decomposition for malware detection and LLM-based document analytics</div></div></div>
+      <div class="card person alum reveal"><div class="initials">KK</div><div><h4><a href="https://mason.gmu.edu/~kkabir/" target="_blank" rel="noopener">Kazi Lutful Kabir</a></h4><div class="org">George Mason University · 2021</div><div class="topic">Tensor decomposition for protein-structure quality estimation</div></div></div>
+      <div class="card person alum reveal"><div class="initials">NK</div><div><h4>Namita Kharat</h4><div class="org">Colorado State University · 2021</div><div class="topic">High-performance distributed tensor decomposition (pyDRESCALk)</div></div></div>
+      <div class="card person alum reveal"><div class="initials">AP</div><div><h4><a href="https://www.linkedin.com/in/anuj-pokhrel-9b8b67156/" target="_blank" rel="noopener">Anuj Pokhrel</a></h4><div class="org">George Mason University · 2021</div><div class="topic">Named-entity recognition framework design</div></div></div>
+      <div class="card person alum reveal"><div class="initials">WZ</div><div><h4>William Zhao</h4><div class="org">UC Berkeley · 2020</div><div class="topic">Adversarial robustness of matrix and tensor decompositions</div></div></div>
+      <div class="card person alum reveal"><div class="initials">AJ</div><div><h4><a href="https://www.linkedin.com/in/aura-jensen-curtis-909b9141/" target="_blank" rel="noopener">Aura Jensen-Curtis</a></h4><div class="org">University of New Mexico · 2019–2020</div><div class="topic">Embedded deep learning for firefighting AR (ICMLA'20)</div></div></div>
+      <div class="card person alum reveal"><div class="initials">HH</div><div><h4>Hans Hofner</h4><div class="org">University of New Mexico · 2017</div><div class="topic">Thermal-imaging object and human recognition</div></div></div>
     </div>
-	
-	<div class="row">
-		<div class="col-sm-8 col-sm-offset-2">
-			<h3><strong>ICAART 2021</strong>: A deep Q-Learning based Path Planning and Navigation System for Firefighting Environments</h3>
-			<h4> <strong>Manish Bhattarai</strong>, Manel Martinez-Ramon</h4>
-			<h3>
-				<a href="https://arxiv.org/abs/2011.06450" onclick="getOutboundLink('https://arxiv.org/abs/2011.06450'); return false;" target="_blank"><button class="button">arXiv</button></a>
-				<a href="https://www.scitepress.org/PublicationsDetail.aspx?ID=jqZ0N6pbid0=&t=1" onclick="getOutboundLink('https://www.scitepress.org/PublicationsDetail.aspx?ID=jqZ0N6pbid0=&t=1'); return false;" target="_blank"><button class="button">Scitepress</button></a>
-                               <a href="https://www.scitepress.org/Papers/2021/102671/" onclick="getOutboundLink('https://www.scitepress.org/Papers/2021/102671/'); return false;" target="_blank"><button class="button">Scitepress</button></a>
-    
-				<a href="https://youtu.be/gbnGxppw-5E" onclick="getOutboundLink('https://youtu.be/gbnGxppw-5E'); return false;" target="_blank"><button class="button">Video</button></a>
-			
-			</h3>
-		</div>
-	</div>
+<!--GROUP:END-->
+  </div>
+</section>
 
-    <div class="row">
-		<div class="col-sm-2 col-sm-offset-2">
-			<img src="images/dqn.png" alt="arXiv 2020" class="img-responsive"></img>
-		</div>
-		<div class="col-sm-6">
-			<h5 class="h5-small"><p>Live fire creates a dynamic, rapidly changing environment that presents a worthy challenge for deep learning and artificial intelligence methodologies to assist firefighters with scene comprehension in maintaining their situational awareness, tracking and relay of important features necessary for key decisions as they tackle these catastrophic events. We propose a deep Q-learning based agent who is immune to stress induced disorientation and anxiety and thus able to make clear decisions for navigation based on the observed and stored facts in live fire environments. As a proof of concept, we imitate structural fire in a gaming engine called Unreal Engine which enables the interaction of the agent with the environment. The agent is trained with a deep Q-learning algorithm based on a set of rewards and penalties as per its actions on the environment. We exploit experience replay to accelerate the learning process and augment the learning of the agent with human-derived experiences. The agent trained under this deep Q-learning approach outperforms agents trained through alternative path planning systems and demonstrates this methodology as a promising foundation on which to build a path planning navigation assistant capable of safely guiding fire fighters through live fire environments. </p></h5>
-		</div>
+<!-- ============================ RESEARCH ============================ -->
+<section id="research" class="alt">
+  <div class="container">
+    <div class="section-head reveal">
+      <div><div class="kicker">Research</div><h2>Research themes</h2>
+        <p>From robust, verifiable foundation models to exascale unsupervised learning.</p></div>
     </div>
-	
-	<!-- BMVC 2020 -->
-	<div class="row">
-		<div class="col-sm-8 col-sm-offset-2">
-			<h3><strong>IEEE ICMLA 2020</strong>: An embedded deep learning system for augmented reality in firefighting applications</h3>
-			<h4><strong>Manish Bhattarai</strong>, Aura Rose Jensen-Curtis, Manel MartíNez-Ramón</h4>
-			<h3>
-				<a href="https://arxiv.org/abs/2009.10679" onclick="getOutboundLink('https://arxiv.org/abs/2009.10679'); return false;" target="_blank"><button class="button">arXiv</button></a>
-				<a href="https://ieeexplore.ieee.org/document/9356175" onclick="getOutboundLink('https://ieeexplore.ieee.org/document/9356175'); return false;" target="_blank"><button class="button">IEEE Explore</button></a>
-    
-				<a href="https://youtu.be/PI4JQlvQ2ho" onclick="getOutboundLink('https://youtu.be/PI4JQlvQ2ho'); return false;" target="_blank"><button class="button">Video</button></a>
-			</h3>
-		</div>
-	</div>
-
-    <div class="row">
-		<div class="col-sm-2 col-sm-offset-2">
-			<img src="images/augmented.png" alt="BMVC 2020" class="img-responsive"></img>
-		</div>
-		<div class="col-sm-6">
-			<h5 class="h5-small"><p>Firefighting is a dynamic activity, in which numerous operations occur simultaneously. Maintaining situational awareness (i.e., knowledge of current conditions and activities at the scene) is critical to the accurate decision-making necessary for the safe and successful navigation of a fire environment by firefighters. Conversely, the disorientation caused by hazards such as smoke and extreme heat can lead to injury or even fatality. This research implements recent advancements in technology such as deep learning, point cloud and thermal imaging, and augmented reality platforms to improve a firefighter's situational awareness and scene navigation through improved interpretation of that scene. We have designed and built a prototype embedded system that can leverage data streamed from cameras built into a firefighter's personal protective equipment (PPE) to capture thermal, RGB color, and depth imagery and then deploy already developed deep learning models to analyze the input data in real time. The embedded system analyzes and returns the processed images via wireless streaming, where they can be viewed remotely and relayed back to the firefighter using an augmented reality platform that visualizes the results of the analyzed inputs and draws the firefighter's attention to objects of interest, such as doors and windows otherwise invisible through smoke and flames. </p></h5>
-		</div>
+    <div class="grid grid-3">
+      <article class="card theme reveal">
+        <div class="icon">◎</div>
+        <h3>Hallucination &amp; reliability of LLMs/VLMs</h3>
+        <p>Detecting when language and vision-language models make things up, via attention signals, multi-token aggregation and field-theoretic uncertainty, plus principled sanity checks for long-form detectors.</p>
+        <div class="chips"><span class="chip">PAS · CVPR'26</span><span class="chip">HalluField</span><span class="chip">MTRE</span></div>
+      </article>
+      <article class="card theme reveal">
+        <div class="icon">⛨</div>
+        <h3>Adversarial robustness &amp; AI security</h3>
+        <p>Defending supervised, unsupervised and multimodal models: diffusion-based purification, topological signatures of adversaries, tensor-factorization defenses, and attacks on NMF. Also deterministic boundaries for trustworthy agentic AI.</p>
+        <div class="chips"><span class="chip">LoRID · AAAI'25</span><span class="chip">ICML'25</span><span class="chip">LaFA</span></div>
+      </article>
+      <article class="card theme reveal">
+        <div class="icon">⚡</div>
+        <h3>Efficient &amp; private foundation models</h3>
+        <p>Tensor-train low-rank adaptation (TT-LoRA) and sparse mixture-of-experts for parameter-efficient fine-tuning, privacy-utility trade-offs under DP-SGD, and federated training of NNSA Tri-lab generative models.</p>
+        <div class="chips"><span class="chip">TT-LoRA · ICMLA'24</span><span class="chip">TT-LoRA MoE · SC'25</span></div>
+      </article>
+      <article class="card theme reveal">
+        <div class="icon">⌘</div>
+        <h3>LLMs &amp; agents for scientific code</h3>
+        <p>Retrieval-augmented and agentic code synthesis with iterative refinement, embedding alignment for Fortran→C++ translation, reward-driven evaluation, and benchmarking LLM reasoning with integer sequences.</p>
+        <div class="chips"><span class="chip">ARCS</span><span class="chip">HPEC'24</span><span class="chip">NeurIPS'25</span></div>
+      </article>
+      <article class="card theme reveal">
+        <div class="icon">⧬</div>
+        <h3>AI for genomics &amp; science</h3>
+        <p>Foundation models that combine DNA sequence with biophysical "breathing" dynamics to predict transcription-factor binding genome-wide, plus JAX-accelerated feature generation and RL for faster eigensolvers.</p>
+        <div class="chips"><span class="chip">EPBD-BERT · NAR'24</span><span class="chip">pyDNA-EPBD</span></div>
+      </article>
+      <article class="card theme reveal">
+        <div class="icon">▦</div>
+        <h3>Tensor factorization &amp; HPC</h3>
+        <p>Distributed, out-of-memory NMF, RESCAL, SVD and tensor-network decompositions with automatic model selection, scaling to exabyte-sparse data on 25K GPUs. Applied to topic modeling, malware analysis and knowledge graphs.</p>
+        <div class="chips"><span class="chip">R&amp;D 100</span><span class="chip">HPEC'22 Outstanding</span><span class="chip">JPDC'24</span></div>
+      </article>
     </div>
+  </div>
+</section>
 
-	<!-- ECCVW 2020 -->
-	<div class="row">
-		<div class="col-sm-8 col-sm-offset-2">
-			<h3><strong>IEEE ICMLA 2020</strong>: Semantic Nonnegative Matrix Factorization with Automatic Model Determination for Topic Modeling </h3>
-			<h4>Raviteja Vangara , Erik Skau , Gopinath Chennupati , Hirsto Djidjev , Thomas Tierney , James Smith , <strong>Manish Bhattarai</strong> , Valentin Stanev , Boian Alexandrov </h4>
-			<h3>
-				<!-- <a href="https://arxiv.org/abs/2008.01340" onclick="getOutboundLink('https://arxiv.org/abs/2008.01340'); return false;" target="_blank"><button class="button">arXiv</button></a> -->
-                <a href="https://ieeexplore.ieee.org/abstract/document/9356214" onclick="getOutboundLink('https://ieeexplore.ieee.org/abstract/document/9356214'); return false;" target="_blank"><button class="button">IEEE Explore</button></a>
-    
-			</h3>
-		</div>
-	</div>
-
-    <div class="row">
-		<div class="col-sm-2 col-sm-offset-2">
-			<img src="images/semnmf.png" alt="HPEC 2020" class="img-responsive"></img>
-		</div>
-		<div class="col-sm-6">
-			<h5 class="h5-small"><p>Non-negative Matrix Factorization (NMF) models the topics of a text corpus by decomposing the matrix of term frequency--inverse document frequency (TF-IDF) representation, X, into two low-rank non-negative matrices: W, representing the topics and H, mapping the documents onto space of topics. One challenge, common to all topic models, is the determination of the number of latent topics (aka model determination). Determining the correct number of topics is important: underestimating the number of topics results in a poor topic separation, under-fitting, while overestimating leads to noisy topics, over-fitting. Here, we introduce SeNMFk, a semantic-assisted NMF-based topic modeling method, which incorporates semantic correlations in NMF by using a word-context matrix, and employs a method for determination of the number of latent topics. SeNMFk first creates a random ensemble of matrices based on the initial TF-IDF matrix and a word-context matrix, and then applies a coupled factorization to acquire sets of stable coherent topics that are robust to noise. The latent dimension is determined based on the stability of these topics. We show that SeNMFk accurately determines the number of high-quality topics in benchmark text corpora, which leads to an accurate document clustering.</p></h5>
-		</div>
+<!-- ============================ PUBLICATIONS ============================ -->
+<section id="publications">
+  <div class="container">
+    <div class="section-head reveal">
+      <div><div class="kicker">Publications</div><h2>Papers</h2>
+        <p>Full and up-to-date list on <a href="https://scholar.google.com/citations?user=ilrNKq0AAAAJ" target="_blank" rel="noopener">Google Scholar</a>.
+          <span class="me" style="text-decoration:underline;text-decoration-color:var(--accent)">Underline</span> marks me.</p></div>
     </div>
-
-	<!-- ECCV 2020 -->
-	<div class="row">
-		<div class="col-sm-8 col-sm-offset-2">
-			<h3><strong>IEEE HPEC 2020</strong>: Distributed Non-Negative Tensor Train Decomposition </h3>
-			<h4> <strong>Manish Bhattarai</strong>, Gopinath Chennupati, Erik Skau, Raviteja Vangara, Hristo Djidjev, Boian S. Alexandrov</h4>
-			
-			<h3>
-				<a href="https://arxiv.org/abs/2008.01340" onclick="getOutboundLink('https://arxiv.org/abs/2008.01340'); return false;" target="_blank"><button class="button">arXiv</button></a>
-                <a href="https://ieeexplore.ieee.org/document/9286234" onclick="getOutboundLink('https://ieeexplore.ieee.org/document/9286234'); return false;" target="_blank"><button class="button">IEEE Explore</button></a>
-    
-			</h3>
-		</div>
-	</div>
-
-    <div class="row">
-		<div class="col-sm-2 col-sm-offset-2">
-			<img src="images/distntt.png" alt="arXiv 2019" class="img-responsive"></img>
-		</div>
-		<div class="col-sm-6">
-			<h5 class="h5-small"><p>The era of exascale computing opens new venues for innovations and discoveries in many scientific, engineering, and commercial fields. However, with the exaflops also come the extra-large high-dimensional data generated by highperformance computing. High-dimensional data is presented as multidimensional arrays, aka tensors. The presence of latent (not directly observable) structures in the tensor allows a unique representation and compression of the data by classical tensor factorization techniques. However, the classical tensor methods are not always stable or they can be exponential in their memory requirements, which makes them not suitable for high-dimensional tensors. Tensor train (TT) is a state-of-the-art tensor network introduced for factorization of high-dimensional tensors. TT transforms the initial high-dimensional tensor in a network of three-dimensional tensors that requires only a linear storage. Many real-world data, such as, density, temperature, population, probability, etc., are non-negative and for an easy interpretation, the algorithms preserving non-negativity are preferred. Here, we introduce a distributed non-negative tensor-train and demonstrate its scalability and the compression on synthetic and realworld big datasets.</p></h5>
-		</div>
+    <div class="pub-tools">
+      <input type="search" id="pub-search" placeholder="Search title, author, venue…" aria-label="Search publications">
+      <div class="seg" data-filter="sel">
+        <button class="on" data-v="0">All</button><button data-v="1">Selected</button>
+      </div>
+      <div class="seg" data-filter="type">
+        <button class="on" data-v="all">Any type</button>
+        <button data-v="conference">Conference</button>
+        <button data-v="journal">Journal</button>
+        <button data-v="workshop">Workshop</button>
+        <button data-v="preprint">Preprint</button>
+      </div>
+      <span class="pub-count" id="pub-count"></span>
     </div>
+    <div id="pub-list"></div>
+  </div>
+</section>
 
-	<!-- CVPRW 2020 -->
-	<div class="row">
-		<div class="col-sm-8 col-sm-offset-2">
-			<h3><strong>CVPRW 2020</strong>: Diagram Image Retrieval using Sketch-Based Deep Learning and Transfer Learning</h3>
-	
-			<h4><strong>Manish Bhattarai</strong>, Diane Oyen, Juan Castorena, Liping Yang, Brendt Wohlberg</h4>
-			<h3>
-				<a href="https://arxiv.org/abs/2004.10780" onclick="getOutboundLink('https://arxiv.org/abs/2004.10780'); return false;" target="_blank"><button class="button">arXiv</button></a>
-				<a href="https://openaccess.thecvf.com/content_CVPRW_2020/papers/w8/Bhattarai_Diagram_Image_Retrieval_Using_Sketch-Based_Deep_Learning_and_Transfer_Learning_CVPRW_2020_paper.pdf" onclick="getOutboundLink('https://openaccess.thecvf.com/content_CVPRW_2020/papers/w8/Bhattarai_Diagram_Image_Retrieval_Using_Sketch-Based_Deep_Learning_and_Transfer_Learning_CVPRW_2020_paper.pdf'); return false;" target="_blank"><button class="button">Paper</button></a>
-
-				<a href="https://www.youtube.com/watch?v=J_EF__ucluw" onclick="getOutboundLink('https://www.youtube.com/watch?v=J_EF__ucluw'); return false;" target="_blank"><button class="button">Video</button></a>
-			</h3>
-		</div>
-	</div>
-	
-    <div class="row">
-		<div class="col-sm-2 col-sm-offset-2">
-			<img src="images/dira.png" alt="arXiv 2019" class="img-responsive"></img>
-		</div>
-		<div class="col-sm-6">
-			<h5 class="h5-small"><p>Resolution of the complex problem of image retrieval for diagram images has yet to be reached. Deep learning methods continue to excel in the fields of object detection and image classification applied to natural imagery. However, the application of such methodologies applied to binary imagery remains limited due to lack of crucial features such as textures, color and intensity information. This paper presents a deep learning based method for image-based search for binary patent images by taking advantage of existing large natural image repositories for image search and sketch-based methods.(Sketches are not identical to diagrams, but they do share some characteristics; for example, they both are gray scale (binary), composed of contours, and lacking in texture are key features for both imagery types.) We begin by using deep learning to generate sketches from natural images for image retrieval and then train a second deep learning model on the sketches. We then use our small set of manually labeled patent diagram images via transfer learning to adapt the image search from sketches of natural images to diagrams. Our experiment results show the effectiveness of deep learning with transfer learning for detecting near-identical copies in patent images and querying similar images based on content.</p></h5>
-		</div>
+<!-- ============================ SOFTWARE ============================ -->
+<section id="software" class="alt">
+  <div class="container">
+    <div class="section-head reveal">
+      <div><div class="kicker">Open source</div><h2>Software</h2>
+        <p>Released through <a href="https://github.com/lanl" target="_blank" rel="noopener">LANL on GitHub</a>.</p></div>
     </div>
-	
-	<!-- CVPRW 2020 -->
-	<div class="row">
-		<div class="col-sm-8 col-sm-offset-2">
-			<h3><strong>CVPRW 2020</strong>: Learning Spatial Relationships Between Samples of Patent Image Shapes</h3>
-			<h4>Juan Castorena, <strong>Manish Bhattarai</strong>, Diane Oyen</h4>
-		
-			<h3>
-				<a href="https://openaccess.thecvf.com/content_CVPRW_2020/html/w8/Castorena_Learning_Spatial_Relationships_Between_Samples_of_Patent_Image_Shapes_CVPRW_2020_paper.html" onclick="getOutboundLink('https://openaccess.thecvf.com/content_CVPRW_2020/html/w8/Castorena_Learning_Spatial_Relationships_Between_Samples_of_Patent_Image_Shapes_CVPRW_2020_paper.html'); return false;" target="_blank"><button class="button">Paper</button></a>
-			
-
-				<a href="https://www.youtube.com/watch?v=KkU-vxjVEeA" onclick="getOutboundLink('https://www.youtube.com/watch?v=KkU-vxjVEeA'); return false;" target="_blank"><button class="button"> Talk</button></a>
-
-			</h3>
-		</div>
-	</div>
-
-    <div class="row">
-		<div class="col-sm-2 col-sm-offset-2">
-			<img src="images/dynamic.png" alt="arXiv 2019" class="img-responsive"></img>
-		</div>
-		<div class="col-sm-6">
-			<h5 class="h5-small"><p> Binary image based classification and retrieval of documents of an intellectual nature is a very challenging problem. Variations in the binary image generation mechanisms which are subject to the document artisan designer including drawing style, view-point, inclusion of multiple image components are plausible causes for increasing the complexity of the problem. In this work, we propose a method suitable to binary images which bridges some of the successes of deep learning (DL) to alleviate the problems introduced by the aforementioned variations. The method consists on extracting the shape of interest from the binary image and applying a non-Euclidean geometric neural-net architecture to learn the local and global spatial relationships of the shape. Empirical results show that our method is in some sense invariant to the image generation mechanism variations and achieves results outperforming existing methods in a patent image dataset benchmark.
-</p></h5>
-		</div>
+    <div class="grid grid-3">
+      <article class="card sw reveal"><div class="cat">Trustworthy AI</div><h3><a href="https://github.com/lanl/hallufield" target="_blank" rel="noopener">hallufield</a></h3><p>Detecting LLM hallucinations via field-theoretic modeling of token dynamics.</p></article>
+      <article class="card sw reveal"><div class="cat">Trustworthy AI</div><h3><a href="https://github.com/lanl/MTRE" target="_blank" rel="noopener">MTRE</a></h3><p>Multi-token aggregation for detecting failures and hallucinations in vision-language models.</p></article>
+      <article class="card sw reveal"><div class="cat">Adversarial AI</div><h3><a href="https://github.com/lanl/AdversarialTensors" target="_blank" rel="noopener">AdversarialTensors</a></h3><p>Tensor-factorization framework for adversarial robustness and purification.</p></article>
+      <article class="card sw reveal"><div class="cat">Adversarial AI</div><h3><a href="https://github.com/lanl/LaFA" target="_blank" rel="noopener">LaFA</a></h3><p>Latent Feature Attacks on non-negative matrix factorization.</p></article>
+      <article class="card sw reveal"><div class="cat">Adversarial AI</div><h3><a href="https://github.com/lanl/tda-adversarial-detection" target="_blank" rel="noopener">tda-adversarial-detection</a></h3><p>Topological data analysis for detecting adversaries in multimodal alignments.</p></article>
+      <article class="card sw reveal"><div class="cat">Efficient LLMs</div><h3><a href="https://github.com/lanl/TTLoRAMoE" target="_blank" rel="noopener">TTLoRAMoE</a></h3><p>Tensor-train LoRA experts with sparse routing: unifying PEFT and mixture-of-experts.</p></article>
+      <article class="card sw reveal"><div class="cat">Genomics</div><h3><a href="https://github.com/lanl/EPBD-BERT" target="_blank" rel="noopener">EPBD-BERT</a></h3><p>Transcription-factor binding prediction with DNA breathing dynamics and sequence transformers.</p></article>
+      <article class="card sw reveal"><div class="cat">Genomics</div><h3><a href="https://github.com/lanl/pyDNA_EPBD" target="_blank" rel="noopener">pyDNA-EPBD</a></h3><p>Extended Peyrard-Bishop-Dauxois model for DNA breathing dynamics simulation.</p></article>
+      <article class="card sw reveal"><div class="cat">Documents</div><h3><a href="https://github.com/lanl/lost-ocr" target="_blank" rel="noopener">lost-ocr</a></h3><p>OCR and vision-based pipelines for robust document retrieval.</p></article>
+      <article class="card sw reveal"><div class="cat">Tensor methods</div><h3><a href="https://github.com/lanl/T-ELF" target="_blank" rel="noopener">T-ELF</a></h3><p>Tensor Extraction of Latent Features: LANL's toolkit for NMF/tensor topic modeling and analytics.</p></article>
+      <article class="card sw reveal"><div class="cat">Tensor methods · R&D 100</div><h3><a href="https://github.com/lanl/pyDNMFk" target="_blank" rel="noopener">pyDNMFk</a></h3><p>Distributed NMF with automatic determination of hidden features on CPU/GPU clusters.</p></article>
+      <article class="card sw reveal"><div class="cat">Tensor methods</div><h3><a href="https://github.com/lanl/pyDRESCALk" target="_blank" rel="noopener">pyDRESCALk</a></h3><p>Distributed non-negative RESCAL for relational and knowledge-graph data.</p></article>
+      <article class="card sw reveal"><div class="cat">Tensor methods</div><h3><a href="https://github.com/lanl/pyDNTNK" target="_blank" rel="noopener">pyDNTNK</a></h3><p>Distributed non-negative tensor networks (tensor-train, hierarchical Tucker).</p></article>
+      <article class="card sw reveal"><div class="cat">Tensor methods</div><h3><a href="https://github.com/lanl/pyCP_APR" target="_blank" rel="noopener">pyCP_APR</a></h3><p>GPU-accelerated CP-APR Poisson tensor decomposition for anomaly detection.</p></article>
     </div>
-	
-	<!-- arXiv Preprint 2020 -->
-	<div class="row">
-		<div class="col-sm-8 col-sm-offset-2">
-			<h3><strong>IEEE Acess 2020</strong>: A Deep Learning Framework for Detection of Targets in Thermal Images to Improve Firefighting </h3>
-			<h4> <strong>Manish Bhattarai</strong>, Manel Martinez-Ramon</h4>
-			<h3>
-				<a href="https://ieeexplore.ieee.org/abstract/document/9090877" onclick="getOutboundLink('https://ieeexplore.ieee.org/abstract/document/9090877'); return false;" target="_blank"><button class="button">IEEE Explore</button></a>
+  </div>
+</section>
 
-                <a href="https://arxiv.org/abs/1910.03617" onclick="getOutboundLink('https://arxiv.org/abs/1910.03617'); return false;" target="_blank"><button class="button">arXiv</button></a>
-                			</h3>
-		</div>
-	</div>
-
-    <div class="row">
-		<div class="col-sm-2 col-sm-offset-2">
-			<img src="images/access.png" alt="IEEE ACCESS" class="img-responsive"></img>
-		</div>
-		<div class="col-sm-6">
-			<h5 class="h5-small"><p>Intelligent detection and processing capabilities can be instrumental in improving the safety, efficiency, and successful completion of rescue missions conducted by firefighters in emergency first response settings. The objective of this research is to create an automated system that is capable of real-time, intelligent object detection and recognition and facilitates the improved situational awareness of firefighters during an emergency response. We have explored state-of-the-art machine/deep learning techniques to achieve this objective. The goal of this work is to enhance the situational awareness of firefighters by effectively exploiting the infrared video that is actively recorded by firefighters on the scene. To accomplish this, we use a trained deep Convolutional Neural Network (CNN) system to classify and identify objects of interest from thermal imagery in real-time. In the midst of those critical circumstances created by a structure fire, this system is able to accurately inform the decision-making process of firefighters with up-to-date scene information by extracting, processing, and analyzing crucial information. Utilizing the new information produced by the framework, firefighters are able to make more informed inferences about the circumstances for their safe navigation through such hazardous and potentially catastrophic environments.</p></h5>
-		</div>
+<!-- ============================ TALKS & FUNDING ============================ -->
+<section id="talks">
+  <div class="container two-col">
+    <div class="reveal">
+      <div class="kicker">Speaking</div><h2>Invited talks &amp; presentations</h2>
+      <ul class="list" style="margin-top:18px">
+        <li><span class="badge">Keynote</span> <a href="https://iot.institute.ufl.edu/iot-conference-24/invited-speakers/" target="_blank" rel="noopener">Harnessing Unsupervised Learning to Mitigate LLM Challenges in Scientific Discovery</a><div class="meta">NELMS IoT Conference, University of Florida, 2024</div></li>
+        <li><span class="badge">Seminar</span> Harnessing Unsupervised Learning to Mitigate Challenges in Scientific Discovery<div class="meta">ECE Seminar, University of New Mexico, 2026</div></li>
+        <li><span class="badge">Seminar</span> Harnessing Unsupervised Learning to Mitigate Challenges in Scientific Discovery<div class="meta">AI, Cyber &amp; Energy Seminar, Tennessee Tech University, 2026</div></li>
+        <li><span class="badge">Workshop</span> HEAL: Hierarchical Embedding Alignment Loss, and Task-Specific Embedding Alignment for Code Translation<div class="meta">KnowledgeNLP Workshop @ NAACL 2025, Albuquerque, NM</div></li>
+        <li><span class="badge">Invited</span> <a href="https://www.openhackathons.org/s/oac-summit" target="_blank" rel="noopener">Optimizing Code Translation with LLMs: A Reward-Driven Evaluation Pipeline for Model Alignment</a><div class="meta">OpenACC Summit, 2024</div></li>
+        <li><span class="badge">Colloquium</span> Harnessing Unsupervised Learning to Mitigate LLM Challenges in Scientific Discovery<div class="meta">University of New Mexico, 2024</div></li>
+        <li><span class="badge">Talk</span> TT-LoRA: Democratizing AI with Accelerated LLMs<div class="meta">IEEE ICMLA 2024, Miami, FL</div></li>
+        <li><span class="badge">Talk</span> Enhancing Code Translation in LLMs with Few-Shot Learning via RAG<div class="meta">IEEE HPEC 2024</div></li>
+        <li><span class="badge">Seminar</span> Unsupervised and Supervised Learning Frameworks for Knowledge Extraction<div class="meta">Los Alamos National Laboratory, 2023</div></li>
+        <li><span class="badge">Talk</span> Robust Adversarial Defense by Tensor Factorization<div class="meta">IEEE ICMLA 2023, Jacksonville, FL</div></li>
+        <li><span class="badge">Invited</span> AI-based Next-Generation Smart and Life-Saving Technology for Firefighting<div class="meta">GE Healthcare</div></li>
+      </ul>
     </div>
-
-    <div class="row">
-        <div class="col-sm-8 col-sm-offset-2">
-            <h3><strong>Journal of Neuroscience Methods 2020</strong>: Deep residual learning for neuroimaging: An application to predict progression to alzheimer’s disease </h3>
-            <h4> Anees Abrol, <strong> Manish Bhattarai</strong>, Alex Fedorov, Yuhui Du, Sergey Plis, Vince Calhoun </h4>
-            <h3>
-                <a href="https://www.sciencedirect.com/science/article/pii/S0165027020301242" onclick="getOutboundLink('https://www.sciencedirect.com/science/article/pii/S0165027020301242'); return false;" target="_blank"><button class="button">Science direct</button></a>
-
-                                          </h3>
-        </div>
+    <div class="reveal">
+      <div class="kicker">Funding</div><h2>Projects</h2>
+      <ul class="list" style="margin-top:18px">
+        <li class="fund"><span><span class="role-tag">PI</span><br>Trustworthy Foundation Models: Robustness and Explainability<div class="meta">LDRD Early Career (ECR), 2025–2027</div></span><span class="amt">$510K</span></li>
+        <li class="fund"><span><span class="role-tag">PI</span><br>TT-LoRA: Democratizing AI with Accelerated LLMs and Scaled Experts<div class="meta">LDRD Seeding (ER), 2024–2025</div></span><span class="amt">$160K</span></li>
+        <li class="fund"><span><span class="role-tag">PI</span><br>Defense of Supervised and Unsupervised ML Models<div class="meta">Director's Postdoctoral Fellowship project, 2024–2026</div></span><span class="amt">$271K</span></li>
+        <li class="fund"><span><span class="role-tag">Co-PI</span><br>Defense of Supervised and Unsupervised Machine Learning Models<div class="meta">LDRD ER, 2023–2026</div></span><span class="amt">$1.02M</span></li>
+        <li class="fund"><span><span class="role-tag">Co-PI</span><br>ToxAI: A New Platform for Accelerated Development of Medical Countermeasures<div class="meta">LDRD ER</div></span><span class="amt">$1.14M</span></li>
+        <li class="fund"><span><span class="role-tag">Co-I</span><br>FUSE: AI-driven Foundational Understanding of Strategic Energetics and Polymers<div class="meta">AI4NS, 2026–2028</div></span><span class="amt">$8M</span></li>
+        <li class="fund"><span><span class="role-tag">Co-I</span><br>Towards Federated Learning of an NNSA Tri-lab Generative AI Model<div class="meta">NNSA Tri-lab, 2024–2026</div></span><span class="amt">$8M</span></li>
+        <li class="fund"><span><span class="role-tag">Co-I</span><br>Large Language Models for Code<div class="meta">LANL ASC, 2024–2025</div></span><span class="amt">$3M</span></li>
+        <li class="fund"><span><span class="role-tag">Contributor</span><br>Genesis Mission: Accelerating Science Through AI (Data Pillar)<div class="meta">DOE, LANL ecosystem contributor</div></span><span class="amt">—</span></li>
+        <li class="fund"><span><span class="role-tag">Co-I</span><br>Tensor Networks: Robust Unsupervised ML for Big-Data Analytics<div class="meta">LDRD DR, 2019–2021</div></span><span class="amt">$4.71M</span></li>
+      </ul>
     </div>
+  </div>
+</section>
 
-    <div class="row">
-        <div class="col-sm-2 col-sm-offset-2">
-            <img src="images/bio.png" alt="Journal of Neuroscience Methods" class="img-responsive"></img>
-        </div>
-        <div class="col-sm-6">
-            <h5 class="h5-small"><p>Background:The unparalleled performance of deep learning approaches in generic image processing has mo-tivated its extension to neuroimaging data. These approaches learn abstract neuroanatomical and functionalbrain alterations that could enable exceptional performance in classification of brain disorders, predicting dis-ease progression, and localizing brain abnormalities.
-                New Method:This work investigates the suitability of a modified form of deep residual neural networks (ResNet)for studying neuroimaging data in the specific application of predicting progression from mild cognitive im-pairment (MCI) to Alzheimer’s disease (AD). Prediction was conductedfirst by training the deep models usingMCI individuals only, followed by a domain transfer learning version that additionally trained on AD andcontrols. We also demonstrate a network occlusion based method to localize abnormalities.
-                Results:The implemented framework captured non-linear features that successfully predicted AD progressionand also conformed to the spectrum of various clinical scores. In a repeated cross-validated setup, the learntpredictive models showed highly similar peak activations that corresponded to previous AD reports.Comparison with existing 
-                methods:The implemented architecture achieved a significant performance improve-ment over the classical support vector machine and the stacked autoencoder frameworks (p< 0.005), nu-merically better than state-of-the-art performance using sMRI data alone (> 7% than the second-best performingmethod) and within 1% of the state-of-the-art performance considering learning using multiple neuroimagingmodalities as well.
-            Conclusions:The explored frameworks reflected the high potential of deep learning architectures in learningsubtle predictive features and utility in critical applications such as predicting and understanding disease pro-gression</p></h5>
-        </div>
+<!-- ============================ HONORS / MEDIA ============================ -->
+<section id="honors" class="alt">
+  <div class="container two-col">
+    <div class="reveal">
+      <div class="kicker">Recognition</div><h2>Honors &amp; awards</h2>
+      <ul class="list" style="margin-top:18px">
+        <li><span class="badge award">2025</span> Employee Achievement (SPOT) Award, Los Alamos National Laboratory</li>
+        <li><span class="badge award">2024</span> Best Paper Award, 2nd place, IEEE ICMLA (TT-LoRA)</li>
+        <li><span class="badge award">2023</span> Employee Achievement (SPOT) Award, Los Alamos National Laboratory</li>
+        <li><span class="badge award">2022</span> Outstanding Paper Award, IEEE HPEC (Distributed Out-of-Memory SVD)</li>
+        <li><span class="badge award">2021</span> R&amp;D 100 Award, SmartTensors (team), plus Bronze Special Recognition: Market Disruptor</li>
+        <li><span class="badge award">2021</span> Best Industrial Paper Award, ICAART (Deep Q-learning navigation for firefighting)</li>
+        <li><span class="badge award">2020</span> Ph.D. with Distinction, University of New Mexico</li>
+      </ul>
+      <h3 class="subhead">Professional service</h3>
+      <ul class="list">
+        <li>Program committee: NeurIPS, IEEE ICMLA</li>
+        <li>Journal reviewer: <em>Nature</em>, <em>Nucleic Acids Research</em>, <em>Bioinformatics</em>, IEEE Access, <em>Journal of Supercomputing</em>, J. Applied Remote Sensing, <em>Symmetry</em></li>
+        <li>LDRD proposal reviewer (T-Division red team) · Institutional Computing proposal reviewer</li>
+        <li>Mentor in the ISTI Applied Machine Learning school, LANL Cybersecurity school, NSF-MSGI, and graduate research assistantships (20+ students)</li>
+      </ul>
     </div>
-    <!-- arXiv Preprint 2020 -->
-    <div class="row">
-        <div class="col-sm-8 col-sm-offset-2">
-            <h3><strong>arxiv 2020</strong>: A Novel Indoor Positioning System for unprepared firefighting scenarios </h3>
-            <h4> Vamsi Karthik Vadlamani, <strong>Manish Bhattarai</strong>, Meenu Ajith, Manel Martınez-Ramon</h4>
-            <h3>
-                <a href="https://arxiv.org/abs/2008.01344" onclick="getOutboundLink('https://arxiv.org/abs/2008.01344'); return false;" target="_blank"><button class="button">arXiv</button></a>
-
-        
-        </div>
+    <div class="reveal" id="media">
+      <div class="kicker">In the press</div><h2>Media coverage</h2>
+      <ul class="list" style="margin-top:18px">
+        <li><div class="meta">LANL News</div><a href="https://www.lanl.gov/media/news/0603-vision-language-ai" target="_blank" rel="noopener">Seeing or guessing? Los Alamos method helps expose hallucinations in vision-language AI</a></li>
+        <li><div class="meta">LANL News</div><a href="https://www.lanl.gov/media/news/0730-ai-systems" target="_blank" rel="noopener">New approach detects adversarial attacks in multimodal AI systems</a></li>
+        <li><div class="meta">LANL News</div><a href="https://www.lanl.gov/media/news/0305-ai-adversarial-attacks" target="_blank" rel="noopener">New AI defense method shields models from adversarial attacks</a></li>
+        <li><div class="meta">LANL News</div><a href="https://www.lanl.gov/media/news/1107-ai-genomics" target="_blank" rel="noopener">New AI model improves prediction power for genomics-related disease</a></li>
+        <li><div class="meta">LANL News</div><a href="https://www.lanl.gov/media/news/0508-venado-part-2" target="_blank" rel="noopener">Venado's yearlong voyage powers vital AI science</a></li>
+        <li><div class="meta">Discover LANL</div><a href="https://discover.lanl.gov/news/0911-machine-learning/" target="_blank" rel="noopener">Not too big: Machine learning tames huge datasets</a></li>
+        <li><div class="meta">Discover LANL</div><a href="https://discover.lanl.gov/news/0215-aicybersecurity-measures" target="_blank" rel="noopener">Using AI to develop enhanced cybersecurity measures</a></li>
+        <li><div class="meta">LANL News</div><a href="https://discover.lanl.gov/news/1109-rd100-awards" target="_blank" rel="noopener">Eight Los Alamos projects win R&amp;D 100 Awards</a></li>
+        <li><div class="meta">UNM News</div><a href="http://news.unm.edu/news/unm-researcher-develops-technology-aimed-at-preventing-injury-and-deaths-in-a-fire" target="_blank" rel="noopener">UNM researcher develops technology aimed at preventing injury and deaths in a fire</a></li>
+        <li><div class="meta">KRQE</div><a href="https://www.krqe.com/news/albuquerque-metro/unm-student-developing-technology-to-save-lives-of-firefighters/1758838319" target="_blank" rel="noopener">UNM student developing technology to save lives of firefighters</a></li>
+        <li><div class="meta">Fire Engineering</div><a href="https://www.fireengineering.com/2019/02/07/219440/unm-researcher-firefighter-location/" target="_blank" rel="noopener">Researcher develops technology to help firefighters with orientation inside structures</a></li>
+        <li><div class="meta">Daily Lobo</div><a href="https://www.dailylobo.com/article/2019/02/firefighting-tech-unm" target="_blank" rel="noopener">Student develops tech that could save firefighters' lives</a></li>
+      </ul>
     </div>
+  </div>
+</section>
 
-    <div class="row">
-        <div class="col-sm-2 col-sm-offset-2">
-            <img src="images/planning.png" alt="IEEE ACCESS" class="img-responsive"></img>
-        </div>
-        <div class="col-sm-6">
-            <h5 class="h5-small"><p>Situational awareness and Indoor location tracking for firefighters is one of the tasks with paramount importance in search and rescue operations. For Indoor Positioning systems (IPS), GPS is not the best possible solution. There are few other techniques like dead reckoning, Wifi and bluetooth based triangulation, Structure from Motion (SFM) based scene reconstruction for Indoor positioning system. However due to high temperatures, the rapidly changing environment of fires, and low parallax in the thermal images, these techniques are not suitable for relaying the necessary information in a fire fighting environment needed to increase situational awareness in real time. In fire fighting environments, thermal imaging cameras are used due to smoke and low visibility hence obtaining relative orientation from the vanishing point estimation is very difficult. The following technique that is the content of this research implements a novel optical flow based video compass for orientation estimation and fused IMU data based activity recognition for IPS. This technique helps first responders to go into unprepared, unknown environments and still maintain situational awareness like the orientation and, position of the victim fire fighters. </p></h5>
-        </div>
-    </div>
-
-<!-- Container (Software Section) -->
-<div id="software" class="container-fluid section-software">
-	<div class="row">
-		<h2>Software</h2>
-	</div>
-
-	</div>
-	
-
-	<div class="row">
-		<div class="col-sm-8 col-sm-offset-2">
-			<h3><strong>pyDNMFk</strong>: Python Distributed Non Negative Matrix Factorization with determination of hidden features</h3>
-                        <h4><strong>Manish Bhattarai</strong>, Ben Nebgen , Erik Skau , Maksim Eren , Gopinath Chennupati ,Raviteja Vangara ,  Hirsto Djidjev , John Patchett , James Ahrens , Boian Alexandrov</h4>
-			<h3>
-				 <a href="https://github.com/lanl/pyDNMFk" onclick="getOutboundLink('https://github.com/lanl/pyDNMFk'); return false;" target="_blank"><button class="button">Github</button></a>
-				 <a href="https://lanl.github.io/pyDNMFk/" onclick="getOutboundLink('https://lanl.github.io/pyDNMFk/'); return false;" target="_blank"><button class="button">Documentation</button></a>
- 				 <a href="https://zenodo.org/record/4722448" onclick="getOutboundLink('https://zenodo.org/record/4722448'); return false;" target="_blank"><button class="button">Zenodo</button></a>
-			
-			</h3>
-		</div>
-	</div>
-	
-	    <div class="row">
-		<div class="col-sm-2 col-sm-offset-2">
-			<img src="images/pyDNMFk_RD500.png" alt="Github" class="img-responsive"></img>
-		</div>
-		<div class="col-sm-6">
-			<h5 class="h5-small"><p>pyDNMFk is a software package for applying non-negative matrix factorization in a distributed fashion to large datasets. It can minimize the difference between reconstructed data and the original data through various norms (Frobenius, KL-divergence). Additionally, the Custom Clustering algorithm allows for automated determination for the number of Latent features. pyDNMFk Scales from laptops to clusters. The library is convenient on a laptop. It can be installed easily with conda or pip and extends the matrix decomposition from a single core to numerous cores across nodes. pyDNMFk is efficient and has been tested on powerful servers across LANL and Oakridge scaling beyond 1000+ nodes. This library facilitates the transition between single-machine to large scale cluster so as to enable users to both start simple and scale up when necessary.		</div>
-        </div>
-	
-
-	<div class="row">
-		<div class="col-sm-8 col-sm-offset-2">
-			<h3><strong>pyDRESCALk</strong>:   Python Distributed Non Negative RESCAL with determination of hidden features</h3>
-                        <h4><strong>Manish Bhattarai</strong>, Namita Kharat, Erik Skau, Phan Minh Duc Truong, Maksim Eren, Raviteja Vangara, Sanjay Rajopadhye, Hirsto Djidjev, Boian Alexandrov</h4>
-			<h3>
-				 <a href="https://github.com/lanl/pyDRESCALk" onclick="getOutboundLink('https://github.com/lanl/pyDRESCALk'); return false;" target="_blank"><button class="button">Github</button></a>
-				 <a href="https://lanl.github.io/pyDRESCALk/" onclick="getOutboundLink('https://lanl.github.io/pyDRESCALk/'); return false;" target="_blank"><button class="button">Documentation</button></a>
- 				 <a href="https://zenodo.org/record/5758446" onclick="getOutboundLink('https://zenodo.org/record/5758446'); return false;" target="_blank"><button class="button">Zenodo</button></a>
-			
-			</h3>
-		</div>
-	</div>
-	
-	    <div class="row">
-		<div class="col-sm-2 col-sm-offset-2">
-			<img src="images/pydrescalk.png" alt="Github" class="img-responsive"></img>
-		</div>
-		<div class="col-sm-6">
-			<h5 class="h5-small"><p>pyDRESCALk is a software package for applying non-negative RESCAL decomposition in a distributed fashion to large datasets. It can be utilized for decomposing relational datasets. It can minimize the difference between reconstructed data and the original data through Frobenius norm. Additionally, the Custom Clustering algorithm allows for automated determination for the number of Latent features.		</div>
-        </div>
-	
-	<div class="row">
-		<div class="col-sm-8 col-sm-offset-2">
-			<h3><strong>pyDNTNK</strong>:  Python Distributed Non-Negative Tensor Networks</h3>
-                        <h4><strong>Manish Bhattarai</strong>, Erik Skau , Phan Minh Duc Truong , Maksim Eren , Namita Kharat , Gopinath Chennupati ,Raviteja Vangara ,  Hirsto Djidjev , Boian Alexandrov</h4>
-			<h3>
-				 <a href="https://github.com/lanl/pyDNTNK" onclick="getOutboundLink('https://github.com/lanl/pyDNTNK'); return false;" target="_blank"><button class="button">Github</button></a>
-				 <a href="https://lanl.github.io/pyDNTNK/" onclick="getOutboundLink('https://lanl.github.io/pyDNTNK/'); return false;" target="_blank"><button class="button">Documentation</button></a>
- 				 <a href="https://zenodo.org/record/5004490" onclick="getOutboundLink('https://zenodo.org/record/5004490'); return false;" target="_blank"><button class="button">Zenodo</button></a>
-			
-			</h3>
-		</div>
-	</div>
-	
-	    <div class="row">
-		<div class="col-sm-2 col-sm-offset-2">
-			<img src="images/distntt.png" alt="Github" class="img-responsive"></img>
-		</div>
-		<div class="col-sm-6">
-			<h5 class="h5-small"><p>pyDNTNK is a software package for applying non-negative Hierarchical Tensor decompositions such as Tensor train and Hierarchical Tucker decompositons in a distributed fashion to large datasets. It is built on top of pyDNMFk. Tensor train (TT) and Hierarchical Tucker(HT) are state-of-the-art tensor network introduced for factorization of high-dimensional tensors. These methods transform the initial high-dimensional tensor in a network of low dimensional tensors that requires only a linear storage. Many real-world data,such as, density, temperature, population, probability, etc., are non-negative and for an easy interpretation, the algorithms preserving non-negativity are preferred. Here, we introduce the distributed non-negative Hierarchical tensor decomposition tools and demonstrate their scalability and the compression on synthetic and real world big datasets.		</div>
-        </div>
-	
-
-
-	<div class="row">
-		<div class="col-sm-8 col-sm-offset-2">
-			<h3><strong>pyCP_APR</strong>:  Python CP-APR library</h3>
-                        <h4>Maksim Eren , Juston S. Moore , Erik Skau , <strong>Manish Bhattarai</strong>, Gopinath Chennupati , Boian Alexandrov</h4>
-			<h3>
-				 <a href="https://github.com/lanl/pyCP_APR" onclick="getOutboundLink('https://github.com/lanl/pyCP_APR'); return false;" target="_blank"><button class="button">Github</button></a>
-				 <a href="https://lanl.github.io/pyCP_APR/" onclick="getOutboundLink('https://lanl.github.io/pyCP_APR/'); return false;" target="_blank"><button class="button">Documentation</button></a>
- 				 <a href="https://zenodo.org/record/4840598" onclick="getOutboundLink('https://zenodo.org/record/4840598'); return false;" target="_blank"><button class="button">Zenodo</button></a>
-			
-			</h3>
-		</div>
-	</div>
-	
-	    <div class="row">
-		<div class="col-sm-2 col-sm-offset-2">
-			<img src="images/cpapr.png" alt="Github" class="img-responsive"></img>
-		</div>
-		<div class="col-sm-6">
-			<h5 class="h5-small"><p>pyCP_APR is a Python library for tensor decomposition and anomaly detection. It is designed for the fast analysis of large datasets by accelerating computation speed using GPUs. pyCP_APR uses the CANDECOMP/PARAFAC Alternating Poisson Regression (CP-APR) tensor factorization algorithm utilizing both Numpy and PyTorch backend. While the Numpy backend can be used for the analysis of both sparse and dense tensors, PyTorch backend provides faster decomposition of large and sparse tensors on the GPU. pyCP_APR's Scikit-learn like API allows comfortable interaction with the library, and include the methods for anomaly detection via the p-values obtained from the CP-APR factorization. The anomaly detection methods via the p-values optained from CP-APR was introduced by Eren et al. using the Unified Host and Network Dataset.		</div>
-        </div>
-
-
-
-
-
-<!-- Container (Publications) -->
-<div id="publications" class="container-fluid section-publications">
-	<div class="row">
-		<div class="col-sm-8 col-sm-offset-2">
-			<h2>Publications</h2>
-			<h4>Conferences</h4>
-			<h5><ul style="list-style-type:circle">
-                       <li> Eren, M.E., Richards, L.E., <strong>Bhattarai, M.</strong>, Yus, R., Nicholas, C. and Alexandrov, B.S.2022.  <a href="https://arxiv.org/abs/2205.02359" onclick="getOutboundLink('https://arxiv.org/abs/2205.02359'); return false;">FedSPLIT: One-Shot Federated Recommendation System Based on Non-negative Joint Matrix Factorization and Knowledge Distillation  </a>arXiv preprint arXiv:2205.02359.</li>
-                       <li> <strong>Bhattarai, M.</strong>,  Vangara, R., Qian, S., Chiu, T., Rasmussen, K., Bishop, A., Duan, J., Rohs, R., He, X., Alexandrov, B.  Deep Learning Modeling of Transcription Factor Binding Specificity Using DNA
-Biophysical Properties. ASGHC 2021.</li>
-			<li> Kabir, K.L, <strong>Bhattarai, M.</strong>, Alexandrov B. S.; Shehu A.  Single Model Quality Estimation of Protein Structures via Non-negative Tensor Factorization. 11th International Conference on Computational Advances in Bio and medical Sciences (ICCABS) 2021</li>
-                       <li> Pulido, J. , Patchett, J., <strong>Bhattarai, M.</strong>, Alexandrov, B. , Ahrens, J. (2020).  <a href="https://diglib.eg.org/xmlui/bitstream/handle/10.2312/evs20211055/055-059.pdf?sequence=1" onclick="getOutboundLink('https://diglib.eg.org/xmlui/bitstream/handle/10.2312/evs20211055/055-059.pdf?sequence=1'); return false;">Selection of Optimal Salient Time Steps by Non-negative Tucker Tensor Decomposition</a> In EuroViz Workshop 2021.</li>
-			<li> <strong>Bhattarai, M.</strong>, Oyen, D., Castorena, J., Yang, L., & Wohlberg, B. (2020).  <a href="https://openaccess.thecvf.com/content_CVPRW_2020/html/w8/Bhattarai_Diagram_Image_Retrieval_Using_Sketch-Based_Deep_Learning_and_Transfer_Learning_CVPRW_2020_paper.html" onclick="getOutboundLink('https://openaccess.thecvf.com/content_CVPRW_2020/html/w8/Bhattarai_Diagram_Image_Retrieval_Using_Sketch-Based_Deep_Learning_and_Transfer_Learning_CVPRW_2020_paper.html'); return false;">Diagram Image Retrieval
-using Sketch-Based Deep Learning and Transfer Learning.</a> In Proceedings of the IEEE/CVF Conference
-on Computer Vision and Pattern Recognition Workshops (pp. 174-175).</li>
-			<li>Castorena, J.,<strong> Bhattarai, M.</strong>, & Oyen, D. (2020).  <a href="https://openaccess.thecvf.com/content_CVPRW_2020/html/w8/Castorena_Learning_Spatial_Relationships_Between_Samples_of_Patent_Image_Shapes_CVPRW_2020_paper.html" onclick="getOutboundLink('https://openaccess.thecvf.com/content_CVPRW_2020/html/w8/Castorena_Learning_Spatial_Relationships_Between_Samples_of_Patent_Image_Shapes_CVPRW_2020_paper.html'); return false;">Learning Spatial Relationships Between Samples of
-Patent Image Shapes. </a> In Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern
-Recognition Workshops (pp. 172-173).</li>
-			<li><strong>Bhattarai, M.</strong>, Chennupati, G., Skau, E., Vangara, R., Djidjev, H., & Alexandrov, B. S. (2020, September). <a href="https://ieeexplore.ieee.org/abstract/document/9286234" onclick="getOutboundLink('https://ieeexplore.ieee.org/abstract/document/9286234'); return false;">Distributed Non-Negative Tensor Train Decomposition.</a>  In 2020 IEEE High Performance Extreme Computing Conference (HPEC) (pp. 1-10). IEEE.</li>
-
-
-				<li><strong>Bhattarai, M.</strong>, & Martinez, M.(2021) <a href="https://arxiv.org/abs/2011.06450" onclick="getOutboundLink('https://arxiv.org/abs/2011.06450'); return false;">A deep Q-learning based path planning and navigation system for
-firefighting environments.</a> In  ICAART 2021</li>
-
-                <li><strong>Bhattarai ,M.</strong>, Curtis,A.,& Martinez, M.(2020) <a href="https://arxiv.org/abs/2011.06450" onclick="getOutboundLink('https://arxiv.org/abs/2011.06450'); return false;">An embedded deep learning system for augmented reality in
-firefighting applications.</a> In  ICMLA 2020</li>
-
-
-				<li><strong>Bhattarai, M.</strong> , Ghasemi, J., Fiorante, G. R., Zarkesh-Ha, P., Krishna, S., & Hayat, M. M. (2016,
-October).<a href="https://ieeexplore.ieee.org/abstract/document/7831136" onclick="getOutboundLink('https://ieeexplore.ieee.org/abstract/document/7831136'); return false;"> Intelligent bias-selection method for computational imaging on a CMOS imager.</a> In Photonics
-Conference (IPC), 2016 IEEE (pp. 244-245). IEEE.
-</li>
-				<li>Vangara,R.,Skau,E.,Chennupati,G., Djidjev,H., Tierney,T., Smith,J.,<strong> Bhattarai, M.</strong> , Stanev,V., &
-Alexandrov,B. 2020. Semantic Nonnegative Matrix Factorization with Automatic Model Determination
-for Topic Modeling. ICMLA 2020.</li>
-
-			</ul></h5>
-
-			<h4>Journals</h4>
-			<h5><ul style="list-style-type:circle">
-			    <li><strong>Bhattarai,M. </strong>, Kharat, N., Skau, E., Nebgen, B., Djidjev, H., Rajopadhye, S., Smith, J.P. & Alexandrov, B.,<a href="https://arxiv.org/abs/2202.09512" onclick="getOutboundLink('https://arxiv.org/abs/2202.09512'); return false;">  "Distributed non-negative RESCAL with Automatic Model Selection for Exascale Data," </a>arXiv preprint arXiv:2202.09512.</li>
-			    <li>Boureima, I., <strong>Bhattarai,M. </strong>, Eren, M., Skau, E., Romero, P., Eidenbenz, S. & Alexandrov, B.,<a href="https://arxiv.org/abs/2202.09518" onclick="getOutboundLink('https://arxiv.org/abs/2202.09518'); return false;">  "Distributed Out-of-Memory NMF of Dense and Sparse Data on CPU/GPU Architectures with Automatic Model Selection for Exascale Data," </a>arXiv preprint arXiv:2202.09518.</li>
-			   <li>Eren, M.E., Moore, J.S., Skau, E., Moore, E., <strong>Bhattarai,M. </strong>, Chennupati, G. & Alexandrov, B.S.,<a href="https://dl.acm.org/doi/abs/10.1145/3519602" onclick="getOutboundLink('https://dl.acm.org/doi/abs/10.1145/3519602'); return false;">  "General-Purpose Unsupervised Cyber Anomaly Detection via Non-Negative Tensor Factorization," </a> in Digital Threats: Research and Practice, doi: 10.1145/3519602.</li>
-			  <li>Vangara, R., <strong>Bhattarai,M. </strong>, Skau, E., Chennupati, G., Djidjev, H., Tierney, T., Smith, J.P., Stanev, V.G. and Alexandrov, B.S.,<a href="https://ieeexplore.ieee.org/abstract/document/9521777/" onclick="getOutboundLink('https://ieeexplore.ieee.org/abstract/document/9521777/'); return false;">  "Finding the number of latent topics with semantic non-negative matrix factorization," </a> in IEEE Access, doi: 10.1109/ACCESS.2021.3106867.</li>
-           		<li><strong>Bhattarai,M. </strong>, & Martínez-Ramón,M,<a href="https://ieeexplore.ieee.org/abstract/document/9090877" onclick="getOutboundLink('https://ieeexplore.ieee.org/abstract/document/9090877'); return false;">  "A Deep Learning Framework for Detection of Targets in Thermal
-Images to Improve Firefighting," </a> in IEEE Access, doi: 10.1109/ACCESS.2020.2993767.</li>
-              <li> Abrol, A., <strong>Bhattarai,M. </strong>, Fedorov, A., Du, Y., Plis, S., Calhoun, V., & Alzheimer’s Disease Neuroimaging
-              Initiative. (2020).<a href="https://www.sciencedirect.com/science/article/pii/S0165027020301242" onclick="getOutboundLink('https://www.sciencedirect.com/science/article/pii/S0165027020301242'); return false;"> Deep residual learning for neuroimaging: An application to predict progression to
-        alzheimer’s disease.  </a> In Journal of Neuroscience Methods, 108701.</li>
-            <li> Ghasemi, J., <strong>Bhattarai,M. </strong> , Fiorante, G. R., Zarkesh-Ha, P., Krishna, S., & Hayat, M. M. (2017). <a href="https://www.osapublishing.org/oe/fulltext.cfm?uri=oe-25-4-4076&id=360076" onclick="getOutboundLink('https://www.osapublishing.org/oe/fulltext.cfm?uri=oe-25-4-4076&id=360076'); return false;"> 
-CMOS approach to compressed-domain image acquisition.</a> Optics Express, 25(4), 4076-4096</li>
-            <li>Vadlamani, V. K.,  <strong>Bhattarai,M. </strong> , Ajith, M., & Martınez-Ramon, M. (2020).<a href="https://arxiv.org/abs/2008.01344" onclick="getOutboundLink('https://arxiv.org/abs/2008.01344'); return false;">  A Novel Indoor Positioning System for unprepared firefighting scenarios. </a>arXiv preprint arXiv:2008.01344.</li>
-
-			</ul></h5>
-
-			<h4>Posters</h4>
-			<h5><ul style="list-style-type:circle">
-				<li> <strong>Bhattarai,M. </strong>, Vadlamani,K., Abrol,A., & Martinez, M. End-to-End Deep Learning Systems for
-Scene Understanding, Path Planning and Navigation in Fire Fighter Teams. Shared Knowledge
-Conference,2018,UNM. and state of New Mexico Legislature</li>
-				<li><strong>Bhattarai,M. </strong>, & Martinez, M. End-to-End Deep Learning Systems for Scene Understanding, Path Planning
-and Navigation in Fire Fighter Teams. Rocky Mountain Advanced Computing Consortium(RMAC),
-2019</li>
-    <li><strong>Bhattarai,M. </strong>, & Martinez, M. Smart and Connected Firefighting System Design, FDIC International,
-2019</li>
-    <li><strong>Bhattarai,M. </strong>, & Martinez, M. Smart and Connected Firefighting System Design, Innovate New-
-Mexico, 2019</li>
-    <li><strong>Bhattarai,M. </strong>, Oyen,D., Yang, L. , Wohlberg, B.,Patent Image Retrieval Using Sketch-based Deep
-Learning And Transfer Learning. CODA 2020 Conference , SantaFe</li>
-    <li><strong>Bhattarai,M. </strong>, Oyen,D., Yang, L. , Wohlberg, B.,Patent Image Retrieval Using Sketch-based Deep
-Learning And Transfer Learning. AI and Tensor Factorization Conference,2020, SantaFe</li>
-			</ul></h5>
-
-			<h4>Dissertation/Thesis</h4>
-			<h5><ul style="list-style-type:circle">
-				<li><strong>Manish Bhattarai</strong>. <a href="https://digitalrepository.unm.edu/ece_etds/403/" onclick="getOutboundLink('https://digitalrepository.unm.edu/ece_etds/403/'); return false;">Algorithm for Computational Imaging on a Real-Time Hardware
-</a>. M.S. Thesis, University of New Mexico, 2017</li>
-			</ul></h5>
-			<h5><ul style="list-style-type:circle">
-				<li><strong>Manish Bhattarai</strong>. <a href="https://arxiv.org/abs/2107.11043" onclick="getOutboundLink('https://arxiv.org/abs/2107.11043'); return false;">Integrating Deep Learning and Augmented Reality to Enhance Situational Awareness in Firefighting Environments
-</a>. PhD. Dissertation, University of New Mexico, 2020</li>
-			</ul></h5>
-        </div>
-    </div>
-
-<div id="media" class="container-fluid section-media">
-    <div class="row">
-        <div class="col-sm-8 col-sm-offset-2">
-             <h2>Media Coverages</h2>
-           
-             <h5><ul style="list-style-type:circle">
-              <li><strong>LANL News</strong>. <a href="https://discover.lanl.gov/news/1109-rd100-awards" onclick="getOutboundLink('https://discover.lanl.gov/news/1109-rd100-awards'); return false;">Eight Los Alamos projects win R&D 100 Awards
-‘Oscars of Invention’ honor the best innovations of the past year</a></li>
-            </ul></h5>
-		
-		
-            <h5><ul style="list-style-type:circle">
-                <li><strong>UNM News</strong>. <a href="http://news.unm.edu/news/unm-researcher-develops-technology-aimed-at-preventinginjury-
-and-deaths-in-a-fire" onclick="getOutboundLink('http://news.unm.edu/news/unm-researcher-develops-technology-aimed-at-preventing-injury-and-deaths-in-a-fire'); return false;">UNM researcher develops technology aimed at preventing injury and deaths in a fire
-</a></li>
-            </ul></h5>
-
-            <h5><ul style="list-style-type:circle">
-                <li><strong>Daily Lobo</strong>. <a href="https://www.dailylobo.com/article/2019/02/firefighting-tech-unm" onclick="getOutboundLink('https://www.dailylobo.com/article/2019/02/firefighting-tech-unm'); return false;">Student develops tech that could save firefighters' lives
-</a></li>
-            </ul></h5>
-
-            <h5><ul style="list-style-type:circle">
-                <li><strong>KRQE News Channel</strong>. <a href="https://www.krqe.com/news/unm-student-developing-technology-to-save-lives-of-firefighters/" onclick="getOutboundLink('https://www.krqe.com/news/unm-student-developing-technology-to-save-lives-of-firefighters/'); return false;"> UNM student developing technology to save lives of firefighters
-</a></li>
-            </ul></h5>
-
-            <h5><ul style="list-style-type:circle">
-                <li><strong>KOB News Channel</strong>. <a href="https://www.kob.com/new-mexico-news/unm-researcher-develops-life-savingtechnology-for-firefighters/5224015/" onclick="getOutboundLink('https://www.kob.com/new-mexico-news/unm-researcher-develops-life-savingtechnology-for-firefighters/5224015/'); return false;"> UNM researcher develops life-saving technology for firefighters
-</a></li>
-            </ul></h5>
-            </ul></h5>
-
-            <h5><ul style="list-style-type:circle">
-                <li><strong>Fire Engineering</strong>. <a href="https://www.fireengineering.com/2019/02/07/219440/unm-researcher-firefighter-location/" onclick="getOutboundLink('https://www.fireengineering.com/2019/02/07/219440/unm-researcher-firefighter-location/'); return false;"> Researcher Develops Technology to Help Firefighters with Orientation Inside Structures
-</a></li>
-            </ul></h5>
-            <h5>
-
-                <ul style="list-style-type:circle">
-                <li><strong>UNM CARC News</strong>. <a href="https://carc.unm.edu/research/fire-navigation-research-to-be-presented-to-nm-legislature.html" onclick="getOutboundLink('https://carc.unm.edu/research/fire-navigation-research-to-be-presented-to-nm-legislature.html'); return false;"> Fire navigation research presented at NM Legislature
-</a></li>
-            </ul></h5>
-             <div class="col-sm-2 col-sm-offset-2">
-            <img src="images/capitol.JPG" alt="Journal of Neuroscience Methods" class="img-responsive"></img>
-        </div>
-
-		</div>
-
-
-
-
-<div id="mentor" class="container-fluid section-mentor">
-    <div class="row">
-        <div class="col-sm-8 col-sm-offset-2">
-             <h2>Mentoring</h2>
-  
-            <p>I am really grateful to work with the following students. </p>
-<table>
-<thead>
-<tr>
-<th style="text-align:left">Name</th>
-<th style="text-align:right">Institution</th>
-<th style="text-align:right">Year</th>
-<th style="text-align:center">Topic</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td style="text-align:left">
-<a href="https://www.maksimeren.com" target="_blank" rel="noopener">Maksim Eren</a></td>
-<td style="text-align:right">
-<a href="https://umbc.edu" target="_blank" rel="noopener">UMBC</a></td>
-<td style="text-align:right">2021-</td>
-<td style="text-align:right">Tensor decomposition of Malware detection</td>
-</tr>
-<tr>
-<td style="text-align:left">
-<a href="https://www.linkedin.com/in/anuj-pokhrel-9b8b67156/" target="_blank" rel="noopener">Anuj Pokhrel</a></td>
-<td style="text-align:right">
-<a href="https://mason.gmu.edu" target="_blank" rel="noopener">GMU</a></td>
-<td style="text-align:right">2021</td>
-<td style="text-align:right">Named Entity Recognition framework designn</td>
-</tr>
-<tr>
-<td style="text-align:left">
-<a href="https://www.linkedin.com/in/namita-kharat/" target="_blank" rel="noopener">Namita Kharat</a></td>
-<td style="text-align:right">
-<a href="https://www.colostate.edu" target="_blank" rel="noopener">CSU</a></td>
-<td style="text-align:right">2021</td>
-<td style="text-align:right">High performance Tensor decomposition tool design</td>
-</tr>
-<tr>
-<td style="text-align:left">
-<a href="https://mason.gmu.edu/~kkabir/" target="_blank" rel="noopener">Kazi Lutful Kabir</a></td>
-<td style="text-align:right">
-<a href="https://mason.gmu.edu" target="_blank" rel="noopener">GMU</a></td>
-<td style="text-align:right">2021</td>
-<td style="text-align:right">Tensor decomposition for protein structures</td>
-</tr>	
-<tr>
-<td style="text-align:left">
-<a href="https://www.linkedin.com/in/william-zhao-3a0588104/" target="_blank" rel="noopener">William Zhao</a></td>
-<td style="text-align:right">
-<a href="https://www.berkeley.edu/" target="_blank" rel="noopener">UC Berkley</a></td>
-<td style="text-align:right">2020</td>
-<td style="text-align:right">Adversarial robustness of Matrix and Tensor decompositions</td>
-</tr>
-<tr>
-<td style="text-align:left">
-<a href="https://www.linkedin.com/in/aura-jensen-curtis-909b9141/" target="_blank" rel="noopener">Aura Jensen-Curtis</a></td>
-<td style="text-align:left">
-<a href="https://www.unm.edu/" target="_blank" rel="noopener">UNM</a></td>
-<td style="text-align:right">2019&ndash;2020</td>
-<td style="text-align:right">Embedded deep learning system for firefighting applications</td>
-</tr>
-<tr>
-<td style="text-align:left">
-<a href="https://www.linkedin.com/in/hans-hofner/" target="_blank" rel="noopener">Hans Hofner</a></td>
-<td style="text-align:left">
-<a href="https://www.unm.edu/" target="_blank" rel="noopener">UNM</a></td>
-<td style="text-align:right">2017</td>
-<td style="text-align:right">Thermal Imaging object and human recognition</td>
-</tr>
-</tbody>
-</table>
-    </div>
-</div>
-
-<footer class="container-fluid text-center">
-  <a href="#myPage" title="To Top">
-    <span class="glyphicon glyphicon-chevron-up"></span>
-  </a>
+<footer>
+  <div class="container">
+    <span>© <span id="yr">2026</span> Manish Bhattarai · Los Alamos National Laboratory</span>
+    <span>Views expressed here are my own. Last updated December 2026.</span>
+  </div>
 </footer>
 
-<script>
-$(document).ready(function(){
-  // Add smooth scrolling to all links in navbar + footer link
-  $(".navbar a, footer a[href='#myPage']").on('click', function(event) {
-    // Make sure this.hash has a value before overriding default behavior
-    if (this.hash !== "") {
-      // Prevent default anchor click behavior
-      event.preventDefault();
-
-      // Store hash
-      var hash = this.hash;
-
-      // Using jQuery's animate() method to add smooth page scroll
-      // The optional number (900) specifies the number of milliseconds it takes to scroll to the specified area
-      $('html, body').animate({
-        scrollTop: $(hash).offset().top
-      }, 900, function(){
-
-        // Add hash (#) to URL when done scrolling (default click behavior)
-        window.location.hash = hash;
-      });
-    } // End if
-  });
-
-  $(window).scroll(function() {
-    $(".slideanim").each(function(){
-      var pos = $(this).offset().top;
-
-      var winTop = $(window).scrollTop();
-        if (pos < winTop + 600) {
-          $(this).addClass("slide");
-        }
-    });
-  });
-})
-</script>
-
+<script src="data/publications.js"></script>
+<script src="assets/main.js"></script>
+<script>document.getElementById("yr").textContent = new Date().getFullYear();</script>
 </body>
 </html>
