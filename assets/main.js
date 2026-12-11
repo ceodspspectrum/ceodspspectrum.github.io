@@ -56,6 +56,129 @@
     });
   }
 
+
+  // ---------- Theme toggle ----------
+  var root = document.documentElement, tbtn = document.getElementById("theme-toggle");
+  function setTheme(t, save) {
+    root.setAttribute("data-theme", t);
+    var m = document.querySelector('meta[name="theme-color"]');
+    if (m) m.setAttribute("content", t === "light" ? "#f6f8fc" : "#050b1f");
+    if (tbtn) tbtn.setAttribute("aria-label", t === "light" ? "Switch to dark theme" : "Switch to light theme");
+    if (save) { try { localStorage.setItem("theme", t); } catch (e) {} }
+  }
+  setTheme(root.getAttribute("data-theme") || "dark", false);
+  if (tbtn) tbtn.addEventListener("click", function () {
+    setTheme(root.getAttribute("data-theme") === "light" ? "dark" : "light", true);
+  });
+  if (window.matchMedia) {
+    var mq = matchMedia("(prefers-color-scheme: light)");
+    var onSys = function (e) { var saved = null; try { saved = localStorage.getItem("theme"); } catch (x) {} if (!saved) setTheme(e.matches ? "light" : "dark", false); };
+    if (mq.addEventListener) mq.addEventListener("change", onSys);
+  }
+
+  // ---------- Scroll progress ----------
+  var bar = document.querySelector(".progress");
+  if (bar) {
+    var onScroll = function () {
+      var d = document.documentElement;
+      bar.style.width = (100 * d.scrollTop / Math.max(1, d.scrollHeight - d.clientHeight)) + "%";
+    };
+    window.addEventListener("scroll", onScroll, { passive: true }); onScroll();
+  }
+
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  // ---------- Typing effect ----------
+  var typer = document.getElementById("typer");
+  if (typer) {
+    var words = ["trustworthy generative AI.", "hallucination-aware LLMs.", "robust multimodal models.",
+      "AI agents for scientific code.", "efficient tensor-train LLMs.", "foundation models for genomics."];
+    if (reduce) { typer.textContent = words[0]; }
+    else {
+      var wi = 0, ci = 0, del = false;
+      (function tick() {
+        var w = words[wi];
+        typer.textContent = w.slice(0, ci);
+        if (!del && ci === w.length) { del = true; return setTimeout(tick, 1800); }
+        if (del && ci === 0) { del = false; wi = (wi + 1) % words.length; }
+        ci += del ? -1 : 1;
+        setTimeout(tick, del ? 28 : 55);
+      })();
+    }
+  }
+
+  // ---------- Count-up stats ----------
+  function countUp(el) {
+    var end = +el.getAttribute("data-count"), pre = el.getAttribute("data-prefix") || "", suf = el.getAttribute("data-suffix") || "";
+    if (reduce) { el.textContent = pre + end.toLocaleString() + suf; return; }
+    var t0 = null;
+    function step(t) {
+      if (!t0) t0 = t;
+      var k = Math.min(1, (t - t0) / 1600), e = 1 - Math.pow(1 - k, 3);
+      el.textContent = pre + Math.round(end * e).toLocaleString() + suf;
+      if (k < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+  document.querySelectorAll("[data-count]").forEach(function (el) { setTimeout(function () { countUp(el); }, 400); });
+
+  // ---------- Card spotlight ----------
+  document.addEventListener("pointermove", function (e) {
+    var c = e.target.closest && e.target.closest(".card");
+    if (!c) return;
+    var r = c.getBoundingClientRect();
+    c.style.setProperty("--mx", (e.clientX - r.left) + "px");
+    c.style.setProperty("--my", (e.clientY - r.top) + "px");
+  }, { passive: true });
+
+  // ---------- Hero neural-network canvas ----------
+  var cv = document.getElementById("net");
+  if (cv && cv.getContext && !reduce) {
+    var ctx = cv.getContext("2d"), W, H, DPR, pts = [], mouse = { x: -1e4, y: -1e4 }, running = true;
+    function size() {
+      DPR = Math.min(2, window.devicePixelRatio || 1);
+      W = cv.clientWidth; H = cv.clientHeight;
+      cv.width = W * DPR; cv.height = H * DPR; ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+      var n = Math.round(Math.min(110, W * H / 14000));
+      pts = [];
+      for (var i = 0; i < n; i++) pts.push({ x: Math.random() * W, y: Math.random() * H, vx: (Math.random() - .5) * .35, vy: (Math.random() - .5) * .35, r: Math.random() * 1.8 + .8, h: Math.random() });
+    }
+    size(); window.addEventListener("resize", size);
+    cv.parentNode.addEventListener("pointermove", function (e) { var r = cv.getBoundingClientRect(); mouse.x = e.clientX - r.left; mouse.y = e.clientY - r.top; });
+    cv.parentNode.addEventListener("pointerleave", function () { mouse.x = mouse.y = -1e4; });
+    if ("IntersectionObserver" in window) new IntersectionObserver(function (en) { running = en[0].isIntersecting; if (running) requestAnimationFrame(draw); }).observe(cv);
+    var LINK = 140;
+    function draw() {
+      if (!running) return;
+      ctx.clearRect(0, 0, W, H);
+      for (var i = 0; i < pts.length; i++) {
+        var p = pts[i];
+        p.x += p.vx; p.y += p.vy;
+        if (p.x < 0 || p.x > W) p.vx *= -1;
+        if (p.y < 0 || p.y > H) p.vy *= -1;
+        var dx = p.x - mouse.x, dy = p.y - mouse.y, dm = Math.sqrt(dx * dx + dy * dy);
+        if (dm < 160) { p.x += dx / dm * .8; p.y += dy / dm * .8; }
+        for (var j = i + 1; j < pts.length; j++) {
+          var q = pts[j], ex = p.x - q.x, ey = p.y - q.y, d = Math.sqrt(ex * ex + ey * ey);
+          if (d < LINK) {
+            var a = (1 - d / LINK) * .45;
+            var L = root.getAttribute("data-theme") === "light";
+            ctx.strokeStyle = "rgba(" + (L ? (p.h > .5 ? "8,145,178" : "5,150,120") : (p.h > .5 ? "34,211,238" : "0,232,189")) + "," + (L ? a * .8 : a) + ")";
+            ctx.lineWidth = .7; ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(q.x, q.y); ctx.stroke();
+          }
+        }
+        if (dm < 200) {
+          ctx.strokeStyle = "rgba(167,139,250," + (1 - dm / 200) * .6 + ")";
+          ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(mouse.x, mouse.y); ctx.stroke();
+        }
+        ctx.fillStyle = root.getAttribute("data-theme") === "light" ? (p.h > .8 ? "rgba(109,40,217,.75)" : "rgba(8,145,178,.75)") : (p.h > .8 ? "rgba(167,139,250,.9)" : "rgba(160,240,255,.85)");
+        ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 6.283); ctx.fill();
+      }
+      requestAnimationFrame(draw);
+    }
+    requestAnimationFrame(draw);
+  }
+
   // ---------- Publications ----------
   var PUBS = window.PUBS || [];
   var statPubs = document.getElementById("stat-pubs");

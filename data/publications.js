@@ -194,7 +194,7 @@ window.PUBS = [
  },
  {
   "year": 2025,
-  "title": "MTRE: Multi-Token Reliability Estimation for Hallucination Detection in VLMs (v1 title: Diverging Towards Hallucination: Detection of Failures in Vision-Language Models via Multi-token Aggregation)",
+  "title": "MTRE: Multi-Token Reliability Estimation for Hallucination Detection in VLMs",
   "authors": "Geigh Zollicoffer, Minh N. Vu, Manish Bhattarai",
   "venue": "arXiv preprint",
   "type": "preprint",
