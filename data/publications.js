@@ -1,6 +1,17 @@
 // Publication list, compiled Dec 2026 from DBLP, OpenAlex, ORCID, arXiv and CV. Newest first.
 window.PUBS = [
  {
+  "year": 2027,
+  "title": "HalluField: Detecting LLM Hallucinations via Field-Theoretic Modeling",
+  "authors": "Minh N. Vu, Brian K. Tran, Syed A. Shah, Geigh Zollicoffer, Nhat Hoang-Xuan, Manish Bhattarai",
+  "venue": "European Chapter of the Association for Computational Linguistics (EACL 2027)",
+  "type": "conference",
+  "url": "https://arxiv.org/abs/2509.10753",
+  "arxiv": "2509.10753",
+  "code": "https://github.com/lanl/hallufield",
+  "selected": true
+ },
+ {
   "year": 2026,
   "title": "PAS: Prelim Attention Score for Detecting Object Hallucinations in Large Vision-Language Models",
   "authors": "Nhat Hoang-Xuan, Minh N. Vu, My T. Thai, Manish Bhattarai",
@@ -181,16 +192,6 @@ window.PUBS = [
   "type": "workshop",
   "url": "https://aclanthology.org/2025.knowledgenlp-1.19/",
   "arxiv": "2412.04661"
- },
- {
-  "year": 2025,
-  "title": "HalluField: Detecting LLM Hallucinations via Field-Theoretic Modeling",
-  "authors": "Minh N. Vu, Brian K. Tran, Syed A. Shah, Geigh Zollicoffer, Nhat Hoang-Xuan, Manish Bhattarai",
-  "venue": "arXiv preprint",
-  "type": "preprint",
-  "url": "https://arxiv.org/abs/2509.10753",
-  "arxiv": "2509.10753",
-  "code": "https://github.com/lanl/hallufield"
  },
  {
   "year": 2025,
