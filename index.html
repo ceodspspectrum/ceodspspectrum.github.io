@@ -58,6 +58,7 @@
     <div class="nav-right">
     <ul class="nav-links">
       <li><a href="#about">About</a></li>
+      <li><a href="#spotlight">Spotlight</a></li>
       <li><a href="#featured">Featured</a></li>
       <li><a href="#news">News</a></li>
       <li><a href="#group">GenAI Group</a></li>
@@ -81,7 +82,7 @@
   <canvas id="net" aria-hidden="true"></canvas>
   <div class="container hero-grid">
     <div>
-      <div class="eyebrow reveal"><b>NEW</b> PAS accepted at CVPR 2026 · TT-LoRA MoE at SC'25</div>
+      <div class="eyebrow reveal"><b>NOW</b> Scaling a ~1T-parameter model on Vera Rubin NVL72 · DOE Genesis Mission</div>
       <h1 class="reveal">Manish<br><span class="grad-text">Bhattarai</span></h1>
       <div class="typer reveal" aria-live="polite">Building <span class="word" id="typer"></span><span class="caret"></span></div>
       <p class="role reveal"><strong>Scientist 3</strong>, Theoretical Division (T-1), Los Alamos National Laboratory · Lead, <a href="#group">GenAI Group</a></p>
@@ -128,8 +129,25 @@
   </div>
 </div>
 
+<!-- ============================ SPOTLIGHT ============================ -->
+<section id="spotlight">
+  <div class="container">
+    <div class="section-head reveal">
+      <div><div class="kicker">Spotlight</div><h2>Now <span class="grad-text">building</span></h2>
+        <p>Current projects at the frontier of scientific AI.</p></div>
+      <a class="btn" href="research/science-reasoning.html">Deep dive →</a>
+    </div>
+    <div class="feat-grid">
+      <a class="card feat big reveal" href="research/science-reasoning.html"><span class="venue gold">Frontier scale</span><h3>Training a ~1T-parameter Mistral model on Vera Rubin NVL72</h3><p>Scaling frontier-size model training on NVIDIA's rack-scale NVL72 systems with next-generation Vera Rubin GPUs.</p><span class="go">Learn more</span></a>
+      <a class="card feat big reveal" href="https://www.lanl.gov/media/news/0722-genesis-mission-funding" target="_blank" rel="noopener"><span class="venue">DOE Genesis Mission</span><h3>RL for scientific problem-to-code generation</h3><p>A LANL-led Genesis Mission project: reinforcement learning with measurement-based reward functions, so generated scientific code is judged by what it computes.</p><span class="go">LANL announcement</span></a>
+      <a class="card feat big reveal" href="https://arxiv.org/abs/2610.38024" target="_blank" rel="noopener"><span class="venue">Fusion · ICF</span><h3>An RL-based reasoning model for inertial confinement fusion</h3><p>Building on our 250-question expert ICF benchmark, where specialization gave +10.7 points but frontier models still made critical physics errors.</p><span class="go">Read the benchmark</span></a>
+      <a class="card feat big reveal" href="https://arxiv.org/abs/2609.14833" target="_blank" rel="noopener"><span class="venue">World models</span><h3>Auditing physics in multimodal world models</h3><p>When a world model's video and its own text predictions disagree: contracts for event, magnitude and timing, measured against analytic physics.</p><span class="go">Read paper</span></a>
+    </div>
+  </div>
+</section>
+
 <!-- ============================ ABOUT ============================ -->
-<section id="about">
+<section id="about" class="alt">
   <div class="container two-col">
     <div class="reveal">
       <div class="kicker">About</div>
@@ -170,7 +188,7 @@
 </section>
 
 <!-- ============================ FEATURED ============================ -->
-<section id="featured" class="alt">
+<section id="featured">
   <div class="container">
     <div class="section-head reveal">
       <div><div class="kicker">Highlights</div><h2>Featured work</h2>
@@ -191,13 +209,16 @@
 </section>
 
 <!-- ============================ NEWS ============================ -->
-<section id="news">
+<section id="news" class="alt">
   <div class="container">
     <div class="section-head reveal">
       <div><div class="kicker">Updates</div><h2>What's <span class="grad-text">new</span></h2></div>
     </div>
     <div class="card news-card reveal">
       <ul class="news">
+        <li><time>2026</time><div><span class="badge">News</span> Scaling training of a <strong>~1T-parameter Mistral model</strong> on NVIDIA <strong>Vera Rubin NVL72</strong> systems.</div></li>
+        <li><time>Jul 2026</time><div><span class="badge">Grant</span> LANL-led <strong>DOE Genesis Mission</strong> project funded: <a href='https://www.lanl.gov/media/news/0722-genesis-mission-funding' target='_blank' rel='noopener'>RL for Scientific Problem-to-Code Generation via Measurement-Based Reward Functions</a>.</div></li>
+        <li><time>2026</time><div><span class="badge">Paper</span> New preprints on <a href='https://arxiv.org/abs/2610.38024' target='_blank' rel='noopener'>LLMs for inertial confinement fusion</a> and <a href='https://arxiv.org/abs/2609.14833' target='_blank' rel='noopener'>misalignment in multimodal world models</a>.</div></li>
         <li><time>2026</time><div><span class="badge">Paper</span> <em>Rubric-Grounded RL: Structured Judge Rewards for Generalizable Reasoning</em> at the AI for Science Workshop @ ICML 2026.</div></li>
         <li><time>Jun 2026</time><div><span class="badge">Press</span> LANL News features our CVPR 2026 work on <a href='https://www.lanl.gov/media/news/0603-vision-language-ai' target='_blank' rel='noopener'>exposing hallucinations in vision-language AI</a>.</div></li>
         <li><time>2026</time><div><span class="badge">Paper</span> <strong>PAS: Prelim Attention Score for Detecting Object Hallucinations in LVLMs</strong> accepted to <strong>CVPR 2026</strong>.</div></li>
@@ -205,9 +226,9 @@
         <li><time>2026</time><div><span class="badge">Grant</span> Joined the <strong>AI4NS FUSE</strong> project ($8M) and the DOE <strong>Genesis Mission</strong> (Data Pillar) as a LANL contributor.</div></li>
         <li><time>Dec 2025</time><div><span class="badge">Paper</span> <em>Benchmarking LLMs with Integer Sequence Generation Tasks</em> at <strong>NeurIPS 2025</strong>.</div></li>
         <li><time>Nov 2025</time><div><span class="badge">Paper</span> <strong>TT-LoRA MoE</strong> presented at <strong>SC'25</strong>; <em>LaFA</em> at the IEEE ICDM 2025 workshops.</div></li>
-        <li><time>2025</time><div><span class="badge award">Award</span> Promoted to <strong>Scientist 3</strong>; received a LANL Employee Achievement (SPOT) Award.</div></li>
-        <li><time>2025</time><div><span class="badge">Grant</span> Awarded LDRD Early Career Research project as PI: <em>Trustworthy Foundation Models: Robustness and Explainability</em>.</div></li>
-        <li><time>Jul 2025</time><div><span class="badge">Paper</span> <strong>Topological Signatures of Adversaries in Multimodal Alignments</strong> at <strong>ICML 2025</strong>. <a href='https://www.lanl.gov/media/news/0730-ai-systems' target='_blank' rel='noopener'>LANL News</a>.</div></li>
+        <li data-old class="hidden"><time>2025</time><div><span class="badge award">Award</span> Promoted to <strong>Scientist 3</strong>; received a LANL Employee Achievement (SPOT) Award.</div></li>
+        <li data-old class="hidden"><time>2025</time><div><span class="badge">Grant</span> Awarded LDRD Early Career Research project as PI: <em>Trustworthy Foundation Models: Robustness and Explainability</em>.</div></li>
+        <li data-old class="hidden"><time>Jul 2025</time><div><span class="badge">Paper</span> <strong>Topological Signatures of Adversaries in Multimodal Alignments</strong> at <strong>ICML 2025</strong>. <a href='https://www.lanl.gov/media/news/0730-ai-systems' target='_blank' rel='noopener'>LANL News</a>.</div></li>
         <li data-old class="hidden"><time>May 2025</time><div><span class="badge">Talk</span> Two talks at the KnowledgeNLP workshop @ <strong>NAACL 2025</strong> (HEAL; embedding alignment for code translation).</div></li>
         <li data-old class="hidden"><time>Mar 2025</time><div><span class="badge">Paper</span> <strong>LoRID: Low-Rank Iterative Diffusion for Adversarial Purification</strong> at <strong>AAAI 2025</strong>. <a href='https://www.lanl.gov/media/news/0305-ai-adversarial-attacks' target='_blank' rel='noopener'>LANL News</a>.</div></li>
         <li data-old class="hidden"><time>Early 2025</time><div><span class="badge">Paper</span> <em>Patchfinder</em> at <strong>IEEE WACV 2025</strong>; two DNA foundation-model papers at FM4BIO @ AAAI 2025; HEAL at ICLR 2025 workshops.</div></li>
@@ -232,7 +253,7 @@
 </section>
 
 <!-- ============================ GROUP ============================ -->
-<section id="group" class="alt">
+<section id="group">
   <div class="container">
 <!--GROUP:START-->
     <div class="section-head reveal">
@@ -289,55 +310,68 @@
 </section>
 
 <!-- ============================ RESEARCH ============================ -->
-<section id="research">
+<section id="research" class="alt">
   <div class="container">
     <div class="section-head reveal">
       <div><div class="kicker">Research</div><h2>Research <span class="grad-text">themes</span></h2>
-        <p>From robust, verifiable foundation models to exascale unsupervised learning.</p></div>
+        <p>From robust, verifiable foundation models to exascale unsupervised learning. Click any theme for a deep dive with diagrams and results.</p></div>
     </div>
     <div class="grid grid-3">
-      <article class="card theme reveal">
+      <a class="card theme reveal" href="research/hallucination.html">
         <div class="icon">◎</div>
         <h3>Hallucination &amp; reliability of LLMs/VLMs</h3>
         <p>Detecting when language and vision-language models make things up, via attention signals, multi-token aggregation and field-theoretic uncertainty, plus principled sanity checks for long-form detectors.</p>
         <div class="chips"><span class="chip">PAS · CVPR'26</span><span class="chip">HalluField</span><span class="chip">MTRE</span></div>
-      </article>
-      <article class="card theme reveal">
+        <span class="deep">Deep dive</span>
+      </a>
+      <a class="card theme reveal" href="research/robustness.html">
         <div class="icon">⛨</div>
         <h3>Adversarial robustness &amp; AI security</h3>
         <p>Defending supervised, unsupervised and multimodal models: diffusion-based purification, topological signatures of adversaries, tensor-factorization defenses, and attacks on NMF. Also deterministic boundaries for trustworthy agentic AI.</p>
         <div class="chips"><span class="chip">LoRID · AAAI'25</span><span class="chip">ICML'25</span><span class="chip">LaFA</span></div>
-      </article>
-      <article class="card theme reveal">
+        <span class="deep">Deep dive</span>
+      </a>
+      <a class="card theme reveal" href="research/efficient-llms.html">
         <div class="icon">⚡</div>
         <h3>Efficient &amp; private foundation models</h3>
         <p>Tensor-train low-rank adaptation (TT-LoRA) and sparse mixture-of-experts for parameter-efficient fine-tuning, privacy-utility trade-offs under DP-SGD, and federated training of NNSA Tri-lab generative models.</p>
         <div class="chips"><span class="chip">TT-LoRA · ICMLA'24</span><span class="chip">TT-LoRA MoE · SC'25</span></div>
-      </article>
-      <article class="card theme reveal">
+        <span class="deep">Deep dive</span>
+      </a>
+      <a class="card theme reveal" href="research/ai-for-code.html">
         <div class="icon">⌘</div>
         <h3>LLMs &amp; agents for scientific code</h3>
         <p>Retrieval-augmented and agentic code synthesis with iterative refinement, embedding alignment for Fortran→C++ translation, reward-driven evaluation, and benchmarking LLM reasoning with integer sequences.</p>
         <div class="chips"><span class="chip">ARCS</span><span class="chip">HPEC'24</span><span class="chip">NeurIPS'25</span></div>
-      </article>
-      <article class="card theme reveal">
+        <span class="deep">Deep dive</span>
+      </a>
+      <a class="card theme reveal" href="research/genomics.html">
         <div class="icon">⧬</div>
-        <h3>AI for genomics &amp; science</h3>
+        <h3>AI for genomics</h3>
         <p>Foundation models that combine DNA sequence with biophysical "breathing" dynamics to predict transcription-factor binding genome-wide, plus JAX-accelerated feature generation and RL for faster eigensolvers.</p>
         <div class="chips"><span class="chip">EPBD-BERT · NAR'24</span><span class="chip">pyDNA-EPBD</span></div>
-      </article>
-      <article class="card theme reveal">
+        <span class="deep">Deep dive</span>
+      </a>
+      <a class="card theme reveal" href="research/tensors-hpc.html">
         <div class="icon">▦</div>
         <h3>Tensor factorization &amp; HPC</h3>
         <p>Distributed, out-of-memory NMF, RESCAL, SVD and tensor-network decompositions with automatic model selection, scaling to exabyte-sparse data on 25K GPUs. Applied to topic modeling, malware analysis and knowledge graphs.</p>
         <div class="chips"><span class="chip">R&amp;D 100</span><span class="chip">HPEC'22 Outstanding</span><span class="chip">JPDC'24</span></div>
-      </article>
+        <span class="deep">Deep dive</span>
+      </a>
+      <a class="card theme reveal" href="research/science-reasoning.html">
+        <div class="icon">⚛</div>
+        <h3>RL &amp; world models for science</h3>
+        <p>Reasoning models trained with measurement-based and rubric-grounded rewards (DOE Genesis Mission), an RL-based fusion (ICF) reasoning model, audits of multimodal world models, and frontier-scale training.</p>
+        <div class="chips"><span class="chip">Genesis Mission</span><span class="chip">ICF</span><span class="chip">World models</span></div>
+        <span class="deep">Deep dive</span>
+      </a>
     </div>
   </div>
 </section>
 
 <!-- ============================ PUBLICATIONS ============================ -->
-<section id="publications" class="alt">
+<section id="publications">
   <div class="container">
     <div class="section-head reveal">
       <div><div class="kicker">Publications</div><h2>Publi<span class="grad-text">cations</span></h2>
@@ -363,7 +397,7 @@
 </section>
 
 <!-- ============================ SOFTWARE ============================ -->
-<section id="software">
+<section id="software" class="alt">
   <div class="container">
     <div class="section-head reveal">
       <div><div class="kicker">Open source</div><h2>Software</h2>
@@ -389,7 +423,7 @@
 </section>
 
 <!-- ============================ TALKS & FUNDING ============================ -->
-<section id="talks" class="alt">
+<section id="talks">
   <div class="container two-col">
     <div class="reveal">
       <div class="kicker">Speaking</div><h2>Invited talks &amp; presentations</h2>
@@ -418,6 +452,7 @@
         <li class="fund"><span><span class="role-tag">Co-I</span><br>FUSE: AI-driven Foundational Understanding of Strategic Energetics and Polymers<div class="meta">AI4NS, 2026–2028</div></span><span class="amt">$8M</span></li>
         <li class="fund"><span><span class="role-tag">Co-I</span><br>Towards Federated Learning of an NNSA Tri-lab Generative AI Model<div class="meta">NNSA Tri-lab, 2024–2026</div></span><span class="amt">$8M</span></li>
         <li class="fund"><span><span class="role-tag">Co-I</span><br>Large Language Models for Code<div class="meta">LANL ASC, 2024–2025</div></span><span class="amt">$3M</span></li>
+        <li class="fund"><span><span class="role-tag">Team member</span><br><a href="https://www.lanl.gov/media/news/0722-genesis-mission-funding" target="_blank" rel="noopener">RL for Scientific Problem-to-Code Generation via Measurement-Based Reward Functions</a><div class="meta">DOE Genesis Mission, LANL-led, 2026–</div></span><span class="amt">—</span></li>
         <li class="fund"><span><span class="role-tag">Contributor</span><br>Genesis Mission: Accelerating Science Through AI (Data Pillar)<div class="meta">DOE, LANL ecosystem contributor</div></span><span class="amt">—</span></li>
         <li class="fund"><span><span class="role-tag">Co-I</span><br>Tensor Networks: Robust Unsupervised ML for Big-Data Analytics<div class="meta">LDRD DR, 2019–2021</div></span><span class="amt">$4.71M</span></li>
       </ul>
@@ -426,7 +461,7 @@
 </section>
 
 <!-- ============================ HONORS / MEDIA ============================ -->
-<section id="honors">
+<section id="honors" class="alt">
   <div class="container two-col">
     <div class="reveal">
       <div class="kicker">Recognition</div><h2>Honors &amp; awards</h2>

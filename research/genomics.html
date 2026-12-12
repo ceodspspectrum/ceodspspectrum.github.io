@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI for genomics &amp; science · Research · Manish Bhattarai</title>
+  <meta name="description" content="DNA is not static. Its strands locally open and close (&quot;breathe&quot;), and that motion shapes where transcription factors bind. We simulate DNA breathing at genome scale and fuse it with foundation models to predict binding better.">
+  <meta name="theme-color" content="#050b1f">
+  <script>
+    (function () {
+      var t = null; try { t = localStorage.getItem("theme"); } catch (e) {}
+      if (!t) t = window.matchMedia && matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+      document.documentElement.setAttribute("data-theme", t);
+    })();
+  </script>
+  <link rel="icon" href="../images/genai-icon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<div class="progress" aria-hidden="true"></div>
+<nav class="nav" aria-label="Main">
+  <div class="container">
+    <a class="brand" href="../index.html"><span class="dot"></span>Manish Bhattarai</a>
+    <div class="nav-right">
+    <ul class="nav-links">
+      <li><a href="#overview">Overview</a></li>
+      <li><a href="#how">How it works</a></li>
+      
+      <li><a href="#papers">Papers</a></li>
+      <li><a href="../index.html#research">All research</a></li>
+    </ul>
+    <button class="theme-toggle" id="theme-toggle" aria-label="Switch to light theme" title="Toggle light/dark">
+      <svg class="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      <svg class="moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+    </button>
+    <button class="nav-toggle" aria-label="Open menu" aria-expanded="false">&#9776;</button>
+    </div>
+  </div>
+</nav>
+
+<header class="hero dd-hero" id="top">
+  <canvas id="net" aria-hidden="true"></canvas>
+  <div class="container">
+    <div class="crumbs reveal"><a href="../index.html">Home</a> / <a href="../index.html#research">Research</a> / AI for genomics &amp; science</div>
+    <div class="dd-icon reveal">⧬</div>
+    <h1 class="reveal">Teaching genomic foundation models how DNA breathes</h1>
+    <p class="lead reveal">DNA is not static. Its strands locally open and close (&quot;breathe&quot;), and that motion shapes where transcription factors bind. We simulate DNA breathing at genome scale and fuse it with foundation models to predict binding better.</p>
+    <div class="chips reveal"><span class="chip">Nucleic Acids Research 2024</span><span class="chip">Bioinformatics 2023</span><span class="chip">Foundation models</span><span class="chip">Biophysics + AI</span></div>
+    <div class="kpis"><div class="card kpi reveal"><b>+9.6%</b><span>AUROC, at most, over a sequence-only baseline for TF-binding prediction</span><small>EPBDxDNABERT-2</small></div><div class="card kpi reveal"><b>690</b><span>ChIP-seq experiments used for training, covering 161 TFs in 91 human cell types</span><small>NAR&#x27;24</small></div><div class="card kpi reveal"><b>660+</b><span>TF–DNA predictions significantly improved</span><small>NAR&#x27;24</small></div><div class="card kpi reveal"><b>215</b><span>TFs from 27 families evaluated on in-vitro HT-SELEX</span><small>NAR&#x27;24</small></div></div>
+  </div>
+</header>
+
+<section id="overview">
+  <div class="container two-col">
+    <div class="prose reveal"><div class="kicker">Overview</div><h2>The <span class="grad-text">problem</span></h2>
+      <p class="lead" style="margin-top:16px">Sequence-only models miss the biophysics. DNA breathing and thermodynamic stability correlate with TF binding and transcription, but they are expensive to simulate at genome scale.</p></div>
+    <div class="prose reveal"><div class="kicker">Our approach</div><ol class="steps" style="margin-top:8px"><li><strong>Simulate breathing at scale</strong>pyDNA-EPBD implements the Extended Peyrard-Bishop-Dauxois model with MCMC to profile openings, flipping and bubble probabilities.</li><li><strong>Fuse physics with language models</strong>EPBDxDNABERT-2 combines breathing features with the DNABERT-2 genomic foundation model through cross-attention.</li><li><strong>Accelerate feature generation</strong>JAX-EPBD and deep surrogate models produce breathing features fast enough for high-throughput pipelines.</li><li><strong>Explain disease variants</strong>Better binding predictions shed light on non-coding variants found in genome-wide association studies.</li></ol></div>
+  </div>
+</section>
+
+<section id="how" class="alt">
+  <div class="container">
+    <div class="section-head reveal"><div><div class="kicker">Architecture</div><h2>How it <span class="grad-text">works</span></h2></div></div>
+    <div class="card diagram reveal">
+        <h3>EPBDxDNABERT-2</h3><p class="cap">Biophysical breathing features and sequence tokens are fused with cross-attention to predict transcription-factor binding.</p>
+        <div class="flow"><div class="stage"><div class="node io"><b>DNA sequence</b><span>genomic window</span></div></div><div class="arrow" aria-hidden="true"><svg viewBox="0 0 40 16"><path d="M0 8H32"/><polygon points="31,3 40,8 31,13"/></svg></div><div class="stage"><div class="node key"><b>pyDNA-EPBD / JAX-EPBD</b><span>MCMC breathing simulation</span></div><div class="node "><b>DNABERT-2</b><span>sequence foundation model</span></div></div><div class="arrow" aria-hidden="true"><svg viewBox="0 0 40 16"><path d="M0 8H32"/><polygon points="31,3 40,8 31,13"/></svg></div><div class="stage"><div class="node "><b>Breathing features</b><span>openings · flipping · bubbles</span></div><div class="node "><b>Sequence embeddings</b></div></div><div class="arrow" aria-hidden="true"><svg viewBox="0 0 40 16"><path d="M0 8H32"/><polygon points="31,3 40,8 31,13"/></svg></div><div class="stage"><div class="node key"><b>Cross-attention fusion</b></div></div><div class="arrow" aria-hidden="true"><svg viewBox="0 0 40 16"><path d="M0 8H32"/><polygon points="31,3 40,8 31,13"/></svg></div><div class="stage"><div class="node io"><b>TF binding prediction</b><span>ChIP-seq · HT-SELEX</span></div></div></div>
+      </div>
+  </div>
+</section>
+
+<section id="papers">
+  <div class="container">
+    <div class="section-head reveal"><div><div class="kicker">Publications</div><h2>Core <span class="grad-text">papers</span></h2></div>
+      <a class="btn" href="../index.html#publications">All publications →</a></div>
+    <div class="papers"><article class="card paper reveal"><span class="venue">Nucleic Acids Research 2024</span><h4>DNA breathing integration with deep learning foundational model advances genome-wide binding prediction of human transcription factors</h4>
+          <p>EPBDxDNABERT-2 improves genome-wide TF-binding prediction, with AUROC up to 9.6% higher.</p><div class="pl"><a href="https://doi.org/10.1093/nar/gkae783" target="_blank" rel="noopener">Paper</a><a href="https://github.com/lanl/EPBD-BERT" target="_blank" rel="noopener">Code</a></div></article><article class="card paper reveal"><span class="venue">Bioinformatics 2023</span><h4>Examining DNA breathing with pyDNA-EPBD</h4>
+          <p>Parallel, genome-scale simulation of DNA breathing dynamics.</p><div class="pl"><a href="https://doi.org/10.1093/bioinformatics/btad699" target="_blank" rel="noopener">Paper</a><a href="https://github.com/lanl/pyDNA_EPBD" target="_blank" rel="noopener">Code</a></div></article><article class="card paper reveal"><span class="venue">FM4BIO @ AAAI 2025</span><h4>Efficient High-Throughput DNA Breathing Features Generation Using Jax-EPBD</h4>
+          <p>JAX-accelerated EPBD feature generation.</p><div class="pl"><a href="https://doi.org/10.1101/2024.12.06.627191" target="_blank" rel="noopener">Paper</a></div></article><article class="card paper reveal"><span class="venue">FM4BIO @ AAAI 2025</span><h4>Scalable DNA Feature Generation and Transcription Factor Binding Prediction via Deep Surrogate Models</h4>
+          <p>Deep surrogate models for fast breathing features and binding prediction.</p><div class="pl"><a href="https://doi.org/10.1101/2024.12.06.626709" target="_blank" rel="noopener">Paper</a></div></article><article class="card paper reveal"><span class="venue">bioRxiv 2025</span><h4>Contribution of DNA breathing to physical interactions with transcription factors</h4>
+          <p>How breathing contributes to the physical interactions between DNA and transcription factors.</p><div class="pl"><a href="https://doi.org/10.1101/2025.01.20.633840" target="_blank" rel="noopener">Paper</a></div></article></div>
+    <h3 class="subhead">In the press</h3><div class="res-list reveal"><a class="btn" href="https://www.lanl.gov/media/news/1107-ai-genomics" target="_blank" rel="noopener">📰 New AI model improves prediction power for genomics-related disease</a><a class="btn" href="https://www.lanl.gov/media/news/0508-venado-part-2" target="_blank" rel="noopener">📰 Venado&#x27;s yearlong voyage powers vital AI science</a></div>
+  </div>
+</section>
+
+<section class="alt" style="padding:70px 0">
+  <div class="container pager">
+    <a class="card" href="science-reasoning.html"><small>← Previous</small><b>RL &amp; world models for science</b></a>
+    <a class="card next" href="tensors-hpc.html"><small>Next →</small><b>Tensor factorization &amp; HPC</b></a>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <span>© <span id="yr">2026</span> Manish Bhattarai · Los Alamos National Laboratory</span>
+    <span><a href="../index.html">← Back to home</a></span>
+  </div>
+</footer>
+<script src="../assets/main.js"></script>
+<script>document.getElementById("yr").textContent = new Date().getFullYear();</script>
+</body>
+</html>

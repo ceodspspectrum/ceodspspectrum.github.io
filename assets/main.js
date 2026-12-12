@@ -41,6 +41,16 @@
     document.querySelectorAll(".reveal").forEach(function (el) { el.classList.add("in"); });
   }
 
+  // ---------- Animated bars ----------
+  var bars = document.querySelectorAll(".bar[data-w]");
+  if (bars.length) {
+    var setW = function (b) { b.style.width = b.getAttribute("data-w") + "%"; };
+    if ("IntersectionObserver" in window) {
+      var bo = new IntersectionObserver(function (en) { en.forEach(function (e) { if (e.isIntersecting) { setW(e.target); bo.unobserve(e.target); } }); }, { threshold: .3 });
+      bars.forEach(function (b) { bo.observe(b); });
+    } else bars.forEach(setW);
+  }
+
   // ---------- News: show more ----------
   var moreNews = document.getElementById("more-news");
   if (moreNews) {
