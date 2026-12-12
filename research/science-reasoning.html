@@ -27,7 +27,8 @@
     <ul class="nav-links">
       <li><a href="#overview">Overview</a></li>
       <li><a href="#how">How it works</a></li>
-      
+      <li><a href="#video">Video</a></li>
+      <li><a href="#results">Results</a></li>
       <li><a href="#papers">Papers</a></li>
       <li><a href="../index.html#research">All research</a></li>
     </ul>
@@ -48,7 +49,7 @@
     <h1 class="reveal">Reasoning models that respect physics</h1>
     <p class="lead reveal">Scientific AI has to reason, compute and simulate correctly, not just sound fluent. We train reasoning models with verifiable, measurement-based and rubric-grounded rewards, benchmark them on fusion physics, audit multimodal world models against real dynamics, and scale training to frontier-size models.</p>
     <div class="chips reveal"><span class="chip">DOE Genesis Mission</span><span class="chip">Inertial confinement fusion</span><span class="chip">World models</span><span class="chip">GRPO / RL</span><span class="chip">Frontier-scale training</span></div>
-    <div class="kpis"><div class="card kpi reveal"><b>250</b><span>expert-curated ICF questions: reasoning, numerics, symbolic derivation, equations</span><small>ICF benchmark</small></div><div class="card kpi reveal"><b>+10.7 pts</b><span>aggregate gain of the ICF-specialized model Prospero over its base model</span><small>ICF benchmark</small></div><div class="card kpi reveal"><b>71.7%</b><span>normalized held-out rubric reward after rubric-grounded GRPO</span><small>Rubric-Grounded RL</small></div><div class="card kpi reveal"><b>22 / 22</b><span>text probes answered correctly by a world model whose own video often disagrees</span><small>World-model audit</small></div></div>
+    <div class="kpis"><div class="card kpi reveal"><b>1.05T</b><span>parameters updated by full-parameter RL (Mistral Large 4) on 64 Vera Rubin GPUs</span><small>Problem-to-Code · ATS-5</small></div><div class="card kpi reveal"><b>+0.081</b><span>held-out score gain on 1,024 never-seen physics problems (120B, steps 5 → 10)</span><small>Problem-to-Code</small></div><div class="card kpi reveal"><b>26</b><span>held-out problems that went from reward 0 to ≈1 between steps 5 and 10 (550B)</span><small>Problem-to-Code</small></div><div class="card kpi reveal"><b>+37%</b><span>on 250 held-out expert ICF questions after rubric-graded RL (0.46 → 0.63)</span><small>Prospero-49B · ICF</small></div></div>
   </div>
 </header>
 
@@ -56,7 +57,7 @@
   <div class="container two-col">
     <div class="prose reveal"><div class="kicker">Overview</div><h2>The <span class="grad-text">problem</span></h2>
       <p class="lead" style="margin-top:16px">Benchmarks reward fluent answers, but science needs physically valid reasoning, correct numbers and internally consistent simulations. Frontier models still make critical physics errors, especially in numerical calculations.</p></div>
-    <div class="prose reveal"><div class="kicker">Our approach</div><ol class="steps" style="margin-top:8px"><li><strong>Reward what can be measured</strong>Our LANL-led DOE Genesis Mission project trains problem-to-code models with measurement-based reward functions grounded in real scientific outcomes.</li><li><strong>Rubrics over binary scores</strong>A frozen LLM judge scores weighted, verifiable criteria derived from ~100K OSTI documents, giving partial credit that transfers to GSM8K, MATH and GPQA.</li><li><strong>Fusion as the proving ground</strong>An expert ICF benchmark compares frontier, open and specialized models. Building on it, we are developing an RL-trained ICF reasoning model.</li><li><strong>Audit world models</strong>Event, magnitude and timing contracts expose internal (video vs. text) and external (vs. analytic physics) misalignment in multimodal world models.</li><li><strong>Scale it up</strong>We are scaling training of a ~1T-parameter Mistral model on NVIDIA Vera Rubin NVL72 systems.</li></ol></div>
+    <div class="prose reveal"><div class="kicker">Our approach</div><ol class="steps" style="margin-top:8px"><li><strong>Reward what can be measured</strong>In our LANL-led DOE Genesis Mission project, the model reads a physical problem, writes a solve() program, and runs it in a 120-second sandbox. It earns 1.0 for matching target values, 0.05 for running but missing, and 0 for crashing, over 6,165 verified problems.</li><li><strong>Rubrics over binary scores</strong>A frozen LLM judge scores weighted, verifiable criteria derived from ~100K OSTI documents, giving partial credit that transfers to GSM8K, MATH and GPQA.</li><li><strong>Fusion as the proving ground</strong>Prospero-49B, LANL&#x27;s ICF-specialized model, generates many reasoning attempts per question. An LLM judge grades each against an expert rubric, and RL learns from the best, on Mission Starlight.</li><li><strong>Audit world models</strong>Event, magnitude and timing contracts expose internal (video vs. text) and external (vs. analytic physics) misalignment in multimodal world models.</li><li><strong>Scale it up</strong>One NeMo-RL + Ray + vLLM pipeline runs full-parameter GRPO from Nemotron 120B to Nemotron 3 Ultra 550B to Mistral Large 4 (1.05T) on NVIDIA Vera Rubin NVL72 nodes of ATS-5.</li></ol></div>
   </div>
 </section>
 
@@ -70,6 +71,33 @@
   </div>
 </section>
 
+<section id="video">
+  <div class="container">
+    <div class="section-head reveal"><div><div class="kicker">Watch</div><h2>See it <span class="grad-text">learn</span></h2>
+      <p>Two RL projects, shown from their real training runs.</p></div></div>
+    <div class="video-block reveal" id="video-p2c"><span class="venue">DOE Genesis · Problem-to-Code</span><h3>Can AI write physics simulators? Full-parameter RL from 120B to 1T</h3><p>Replayed from the runs&#x27; own logs and Slurm records: the task, the measurement-grounded reward, the NeMo-RL pipeline on 64 Vera Rubin GPUs, and held-out results for 120B, 550B and 1T models.</p>
+      <div class="video-frame"><video controls playsinline preload="none" poster="../media/p2c-rl-poster.jpg"><source src="../media/p2c-rl.mp4" type="video/mp4">Your browser does not support embedded video. <a href="../media/p2c-rl.mp4">Download the video</a>.</video></div></div>
+    <div class="video-block reveal" id="video-icf"><span class="venue">Fusion · ICF</span><h3>Rubric-graded RL for fusion science</h3><p>Prospero-49B learns to reason through hard ICF questions by trial and feedback on Mission Starlight. Approved for public release, LA-UR-26-30561.</p>
+      <div class="video-frame"><video controls playsinline preload="none" poster="../media/icf-rl-poster.jpg"><source src="../media/icf-rl.mp4" type="video/mp4">Your browser does not support embedded video. <a href="../media/icf-rl.mp4">Download the video</a>.</video></div></div>
+  </div>
+</section>
+<section id="results" class="alt">
+  <div class="container">
+    <div class="section-head reveal"><div><div class="kicker">Performance</div><h2>Key <span class="grad-text">results</span></h2>
+      <p>Numbers from the papers and run logs. Hover a bar for details, or open the table view.</p></div></div>
+    <div class="charts"><div class="card chart reveal">
+        <h3>Problem-to-Code: held-out score before and after RL</h3><p class="sub">Mean reward on 1,024 problems never used for training, at step 5 and step 10</p><div class="legend"><span><i class="sw-base" style="background:#7b8aa6"></i>Step 5</span><span><i class="sw-ours" style="background:var(--teal)"></i>Step 10</span></div>
+        <div class="bars"><div class="bar-row"><div class="lab">120B · 8 GPUs · step 5</div><div class="bar-track"><div class="bar base" data-w="40.3" data-tip="Nemotron 120B, 8 GPUs, step 5: 0.4031" role="img" aria-label="120B · 8 GPUs · step 5: 0.403"><span class="val">0.403</span></div></div></div><div class="bar-row"><div class="lab">120B · 8 GPUs · step 10</div><div class="bar-track"><div class="bar " data-w="48.4" data-tip="Step 10: 0.4845 (+0.081)" role="img" aria-label="120B · 8 GPUs · step 10: 0.485"><span class="val">0.485</span></div></div></div><div class="group-gap"></div><div class="bar-row"><div class="lab">120B · 16 GPUs · step 5</div><div class="bar-track"><div class="bar base" data-w="40.2" data-tip="Nemotron 120B, 16 GPUs, step 5: 0.4024" role="img" aria-label="120B · 16 GPUs · step 5: 0.402"><span class="val">0.402</span></div></div></div><div class="bar-row"><div class="lab">120B · 16 GPUs · step 10</div><div class="bar-track"><div class="bar " data-w="46.0" data-tip="Step 10: 0.4597 (+0.057)" role="img" aria-label="120B · 16 GPUs · step 10: 0.460"><span class="val">0.460</span></div></div></div><div class="group-gap"></div><div class="bar-row"><div class="lab">550B · 64 GPUs · step 5</div><div class="bar-track"><div class="bar base" data-w="49.4" data-tip="Nemotron 3 Ultra 550B, 64 GPUs, step 5: 0.4940" role="img" aria-label="550B · 64 GPUs · step 5: 0.494"><span class="val">0.494</span></div></div></div><div class="bar-row"><div class="lab">550B · 64 GPUs · step 10</div><div class="bar-track"><div class="bar " data-w="54.8" data-tip="Step 10: 0.5476 (+0.054)" role="img" aria-label="550B · 64 GPUs · step 10: 0.548"><span class="val">0.548</span></div></div></div></div>
+        <p class="src">The 1T run (Mistral Large 4) completed 3 training steps; held-out evaluation has not been run yet.</p><p class="src">Source: <a href="../media/p2c-rl.mp4" target="_blank" rel="noopener">LANL Genesis Problem-to-Code showcase (run logs)</a></p>
+        <details class="tbl"><summary>View as table</summary><table><tr><th>Item</th><th>Value</th></tr><tr><td>120B · 8 GPUs · step 5</td><td>0.403</td></tr><tr><td>120B · 8 GPUs · step 10</td><td>0.485</td></tr><tr><td>120B · 16 GPUs · step 5</td><td>0.402</td></tr><tr><td>120B · 16 GPUs · step 10</td><td>0.460</td></tr><tr><td>550B · 64 GPUs · step 5</td><td>0.494</td></tr><tr><td>550B · 64 GPUs · step 10</td><td>0.548</td></tr></table></details>
+      </div><div class="card chart reveal">
+        <h3>Prospero-49B before and after rubric-graded RL</h3><p class="sub">Mean rubric score (0–1) from the training judge, at step 0 and step 120</p><div class="legend"><span><i class="sw-base" style="background:#7b8aa6"></i>Before RL (step 0)</span><span><i class="sw-ours" style="background:var(--teal)"></i>After RL (step 120)</span></div>
+        <div class="bars"><div class="bar-row"><div class="lab">In-distribution · before</div><div class="bar-track"><div class="bar base" data-w="77.0" data-tip="512 validation questions, step 0: 0.77" role="img" aria-label="In-distribution · before: 0.77"><span class="val">0.77</span></div></div></div><div class="bar-row"><div class="lab">In-distribution · after</div><div class="bar-track"><div class="bar " data-w="91.0" data-tip="512 validation questions, step 120: 0.91" role="img" aria-label="In-distribution · after: 0.91"><span class="val">0.91</span></div></div></div><div class="group-gap"></div><div class="bar-row"><div class="lab">250 expert ICF · before</div><div class="bar-track"><div class="bar base" data-w="46.0" data-tip="Outside test set, step 0: 0.46" role="img" aria-label="250 expert ICF · before: 0.46"><span class="val">0.46</span></div></div></div><div class="bar-row"><div class="lab">250 expert ICF · after</div><div class="bar-track"><div class="bar " data-w="63.0" data-tip="Outside test set, step 120: 0.63 (+37%)" role="img" aria-label="250 expert ICF · after: 0.63"><span class="val">0.63</span></div></div></div></div>
+        <p class="src">Source: <a href="../media/icf-rl.mp4" target="_blank" rel="noopener">ICF-RL at LANL (LA-UR-26-30561)</a></p>
+        <details class="tbl"><summary>View as table</summary><table><tr><th>Item</th><th>Value</th></tr><tr><td>In-distribution · before</td><td>0.77</td></tr><tr><td>In-distribution · after</td><td>0.91</td></tr><tr><td>250 expert ICF · before</td><td>0.46</td></tr><tr><td>250 expert ICF · after</td><td>0.63</td></tr></table></details>
+      </div></div>
+  </div>
+</section>
 <section id="papers">
   <div class="container">
     <div class="section-head reveal"><div><div class="kicker">Publications</div><h2>Core <span class="grad-text">papers</span></h2></div>
