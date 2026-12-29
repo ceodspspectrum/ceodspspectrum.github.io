@@ -521,3 +521,4 @@ a.card.theme { display: block; color: inherit; }
 .opening .op-note { font-size: .82rem; color: var(--muted); margin: 0; }
 #openings { scroll-margin-top: 90px; }
 @media (max-width: 720px) { .opening { padding: 22px 18px; } .opening .op-cols { grid-template-columns: 1fr; } }
+.patent-note { font-size: .9rem; color: var(--ink-2); line-height: 1.55; margin: 8px 0 0; }
